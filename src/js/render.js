@@ -215,6 +215,11 @@
                 })
                 .join('');
 
+        const merchEl = document.getElementById('merch-store-link');
+        if (merchEl && catalog.links.merchUrl) {
+            merchEl.href = catalog.links.merchUrl;
+        }
+
         const streamingEl = document.getElementById('streaming-chips');
         const socialsEl = document.getElementById('socials-chips');
         if (streamingEl) streamingEl.innerHTML = renderChips(catalog.links.streaming);

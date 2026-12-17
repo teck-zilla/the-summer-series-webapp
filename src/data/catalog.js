@@ -98,19 +98,19 @@
             sunset: 'F8DFC8',
             night: '171D20'
         },
-        bookingEmail: 'booking@str8buttah-placeholder.com',
+        bookingEmail: 'str8buttahproductions@gmail.com',
         links: {
-            merchUrl: '',
+            merchUrl: 'https://teck-zilla-shop.fourthwall.com/en-gbp',
             streaming: [
-                { label: 'Bandcamp', url: 'https://str8buttah.bandcamp.com', live: true },
-                { label: 'Apple Music', url: '', live: false },
-                { label: 'Spotify', url: '', live: false },
-                { label: 'Audiomack', url: '', live: false }
+                { label: 'Bandcamp', url: 'https://str8buttah.bandcamp.com/music', live: true },
+                { label: 'Apple Music', url: 'https://music.apple.com/us/artist/teck-zilla/592511710', live: true },
+                { label: 'Spotify', url: 'https://open.spotify.com/artist/7mHvCKcUZZWCMGw1XMcZGG', live: true },
+                { label: 'Audiomack', url: 'https://audiomack.com/teck-zilla', live: true }
             ],
             socials: [
-                { label: 'Instagram', url: '', live: false },
-                { label: 'X / Twitter', url: '', live: false },
-                { label: 'YouTube', url: '', live: false }
+                { label: 'Instagram', url: 'https://www.instagram.com/TeckZilla108', live: true },
+                { label: 'X / Twitter', url: 'https://x.com/TeckZilla108', live: true },
+                { label: 'YouTube', url: 'https://www.youtube.com/@teckzilla108', live: true }
             ]
         },
         bioTags: ['90s Boom-Bap', 'Lo-Fi Beat Tapes', 'Crate Digging', 'Str8Buttah']
