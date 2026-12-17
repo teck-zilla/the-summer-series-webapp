@@ -18,7 +18,7 @@
                 coverHeight: 1500,
                 coverAlt: 'Summer Zilla album cover showing a basketball hoop silhouetted by palm trees against a golden-hour sunset sky',
                 bandcampUrl: 'https://str8buttah.bandcamp.com/album/summer-zilla',
-                bandcampAlbumId: '3613615693',
+                bandcampAlbumId: '2944036959',
                 bandcampLinkColor: 'E06D3B',
                 synopsis:
                     'Released in 2018 via Str8Buttah Productions, Summer Zilla is a 10-track sun-soaked instrumental album built for warm days and nostalgic hip-hop vibes. It blends mellow grooves, crisp percussion, and classic crate-digging textures across tracks like "Welcome to Summer," "Beach Cheers," "Vanilla Drenched," and "Dear Summer."',
@@ -49,7 +49,7 @@
                 coverHeight: 1200,
                 coverAlt: "Pre Summer Tape '89 EP cover showing a clear cassette tape with unspooled magnetic ribbon and a rewinding pen on a teal and yellow backdrop",
                 bandcampUrl: 'https://str8buttah.bandcamp.com/album/pre-summer-tape-89',
-                bandcampAlbumId: '232261830',
+                bandcampAlbumId: '3404585647',
                 bandcampLinkColor: '3A7D7C',
                 synopsis:
                     "Released on April 30, 2020 via Str8Buttah Productions, Pre Summer Tape '89 is a 4-track EP described as the musical equivalent of comfort food for hip-hop heads. Clocking in at around 9 minutes, it feels like a polished mix of favorite sounds pulled from stacks of vintage tapes and vinyl, offering a bright, laid-back prelude to summer.",
@@ -74,7 +74,7 @@
                 coverHeight: 1200,
                 coverAlt: 'Summer Zilla II album cover featuring a mint vintage camper van parked under coastal palm trees by a blue ocean sky',
                 bandcampUrl: 'https://str8buttah.bandcamp.com/album/summer-zilla-ii',
-                bandcampAlbumId: '1921208568',
+                bandcampAlbumId: '4035426226',
                 bandcampLinkColor: 'D4472A',
                 synopsis:
                     'A follow-up instrumental album delivering signature summer-type 90s boom-bap vibes. Featuring sultry narration throughout by Nigerian rapper and fashion stylist Yemoja, Summer Zilla II deepens the series\' warm, soulful atmosphere with tracks like "Return To Summer (Summer Madness)," "Summer Soul," "Definition Of Summer," "Son Of Summer," "Wishing On A Summer Ray," and "Black Summer Love."',

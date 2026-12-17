@@ -3,8 +3,8 @@
 
     const ns = (global.SummerSeries = global.SummerSeries || {});
 
-    // Cache mounted Bandcamp iframes so switching tabs preserves playback state
-    const playerIframeCache = new Map();
+    // Cache mounted Bandcamp embed panels so switching tabs keeps audio playing
+    const playerPanelCache = new Map();
 
     function buildBandcampEmbedUrl(project, vibe, catalog) {
         const bgcol = catalog.vibeThemeBg[vibe] || catalog.vibeThemeBg.golden;
@@ -39,32 +39,80 @@
         return wrapper;
     }
 
-    function getOrCreatePlayerEmbedNode(project, vibe, catalog) {
-        let shell = playerIframeCache.get(project.id);
+    function createPlayerEmbedNode(project, vibe, catalog) {
         const embedUrl = buildBandcampEmbedUrl(project, vibe, catalog);
-
-        if (!shell) {
-            shell = document.createElement('div');
-            shell.className = 'embed-shell';
-            shell.innerHTML = `
+        const shell = document.createElement('div');
+        shell.className = 'embed-shell';
+        shell.innerHTML = `
+            <div class="embed-shell__frame">
+                <div class="embed-shell__loading" aria-hidden="true">
+                    <span class="embed-shell__spinner"></span>
+                    <span>Loading ${project.title} player&hellip;</span>
+                </div>
                 <iframe
                     src="${embedUrl}"
                     seamless
-                    loading="lazy"
+                    allow="autoplay"
                     title="${project.title} Bandcamp Player">
                     <a href="${project.bandcampUrl}">${project.title} by Teck-Zilla</a>
                 </iframe>
-                <div class="embed-shell__footer">
-                    <span class="embed-shell__label">Embedded Bandcamp Player</span>
-                    <a href="${project.bandcampUrl}" target="_blank" rel="noopener noreferrer" class="embed-shell__link">
-                        Open on Bandcamp &#8599;
-                    </a>
-                </div>
-            `;
-            playerIframeCache.set(project.id, shell);
+            </div>
+            <div class="embed-shell__footer">
+                <span class="embed-shell__label">Embedded Bandcamp Player</span>
+                <a href="${project.bandcampUrl}" target="_blank" rel="noopener noreferrer" class="embed-shell__link">
+                    Open on Bandcamp &#8599;
+                </a>
+            </div>
+        `;
+
+        const iframe = shell.querySelector('iframe');
+        if (iframe) {
+            iframe.addEventListener('load', () => {
+                shell.classList.add('is-loaded');
+            }, { once: true });
         }
 
         return shell;
+    }
+
+    function ensureShowcaseLayout(container) {
+        let playerSlot = document.getElementById('showcase-player-slot');
+        let detailsSlot = document.getElementById('showcase-details-slot');
+
+        if (!playerSlot || !detailsSlot) {
+            container.innerHTML = `
+                <div class="showcase-grid">
+                    <div id="showcase-player-slot"></div>
+                    <div id="showcase-details-slot" class="project-details"></div>
+                </div>
+            `;
+            playerSlot = document.getElementById('showcase-player-slot');
+            detailsSlot = document.getElementById('showcase-details-slot');
+        }
+
+        return { playerSlot, detailsSlot };
+    }
+
+    function syncPlayerSlot(playerSlot, project, state, catalog) {
+        let entry = playerPanelCache.get(project.id);
+
+        if (!entry) {
+            const panel = document.createElement('div');
+            panel.dataset.playerPanel = project.id;
+            panel.appendChild(createCoverCardNode(project));
+            playerSlot.appendChild(panel);
+            entry = { panel, hasEmbed: false };
+            playerPanelCache.set(project.id, entry);
+        }
+
+        if (state.loadedPlayers[project.id] && !entry.hasEmbed) {
+            entry.panel.replaceChildren(createPlayerEmbedNode(project, state.vibe, catalog));
+            entry.hasEmbed = true;
+        }
+
+        playerPanelCache.forEach((cached, id) => {
+            cached.panel.hidden = id !== project.id;
+        });
     }
 
     ns.renderTabs = function renderTabs(catalog, activeId) {
@@ -100,6 +148,9 @@
         const container = document.getElementById('project-showcase');
         if (!project || !container) return;
 
+        const { playerSlot, detailsSlot } = ensureShowcaseLayout(container);
+        syncPlayerSlot(playerSlot, project, state, catalog);
+
         const tracksHtml = project.tracks
             .map((track, idx) => `
                 <li class="tracklist__item">
@@ -109,35 +160,24 @@
             `)
             .join('');
 
-        container.innerHTML = `
-            <div class="showcase-grid">
-                <div id="showcase-player-slot"></div>
-                <div class="project-details">
-                    <div>
-                        <div class="meta-pills">
-                            <span class="meta-pill meta-pill--accent">${project.year}</span>
-                            <span class="meta-pill">${project.format}</span>
-                        </div>
-                        <h3 class="project-title">${project.title}</h3>
-                        <p class="project-label">Released via ${project.label}</p>
-                    </div>
-                    <p class="project-synopsis">${project.synopsis}</p>
-                    <div class="tracklist-box">
-                        <div class="tracklist-box__head">
-                            <h4 class="tracklist-box__title">${project.tracklistTitle}</h4>
-                            <span class="tracklist-box__count">${project.tracks.length} tracks</span>
-                        </div>
-                        <ul class="tracklist">${tracksHtml}</ul>
-                    </div>
+        detailsSlot.innerHTML = `
+            <div>
+                <div class="meta-pills">
+                    <span class="meta-pill meta-pill--accent">${project.year}</span>
+                    <span class="meta-pill">${project.format}</span>
                 </div>
+                <h3 class="project-title">${project.title}</h3>
+                <p class="project-label">Released via ${project.label}</p>
+            </div>
+            <p class="project-synopsis">${project.synopsis}</p>
+            <div class="tracklist-box">
+                <div class="tracklist-box__head">
+                    <h4 class="tracklist-box__title">${project.tracklistTitle}</h4>
+                    <span class="tracklist-box__count">${project.tracks.length} tracks</span>
+                </div>
+                <ul class="tracklist">${tracksHtml}</ul>
             </div>
         `;
-
-        const slot = document.getElementById('showcase-player-slot');
-        const playerNode = state.loadedPlayers[project.id]
-            ? getOrCreatePlayerEmbedNode(project, state.vibe, catalog)
-            : createCoverCardNode(project);
-        slot.appendChild(playerNode);
 
         // Sync hero sleeve & floating badge with selected tape
         const heroCover = document.getElementById('hero-cover-img');

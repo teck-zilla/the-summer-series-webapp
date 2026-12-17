@@ -729,6 +729,10 @@
 }
 
 /* Persistent Bandcamp Embed Frame */
+[data-player-panel][hidden] {
+    display: none;
+}
+
 .embed-shell {
     width: 100%;
     border-radius: var(--radius-lg);
@@ -737,7 +741,45 @@
     background-color: var(--bg-primary);
 }
 
+.embed-shell__frame {
+    position: relative;
+    min-height: 470px;
+    background-color: var(--bg-primary);
+}
+
+.embed-shell__loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.embed-shell.is-loaded .embed-shell__loading {
+    opacity: 0;
+}
+
+.embed-shell__spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--accent-primary);
+    animation: spin-slow 0.9s linear infinite;
+}
+
 .embed-shell iframe {
+    position: relative;
+    z-index: 1;
     display: block;
     border: 0;
     width: 100%;
@@ -1457,7 +1499,8 @@
     }
 
     .vinyl-spin,
-    .pulse-dot {
+    .pulse-dot,
+    .embed-shell__spinner {
         animation: none !important;
     }
 
