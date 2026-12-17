@@ -76,7 +76,7 @@
                 shortTitle: 'Summer Zilla II',
                 year: 'Vol. 2',
                 label: 'Str8Buttah Productions',
-                format: 'Instrumental Album',
+                format: '10-Track Instrumental Album',
                 cover: 'assets/images/covers/summer-zilla-2.jpg',
                 coverSmall: 'assets/images/covers/summer-zilla-2-480.jpg',
                 coverWidth: 900,
@@ -89,8 +89,8 @@
                 bandcampAlbumId: '4035426226',
                 bandcampLinkColor: 'D4472A',
                 synopsis:
-                    'A follow-up instrumental album delivering signature summer-type 90s boom-bap vibes. Featuring sultry narration throughout by Nigerian rapper and fashion stylist Yemoja, Summer Zilla II deepens the series\' warm, soulful atmosphere with tracks like "Return To Summer (Summer Madness)," "Summer Soul," "Definition Of Summer," "Son Of Summer," "Wishing On A Summer Ray," and "Black Summer Love."',
-                tracklistTitle: 'Highlighted Tracks',
+                    'A follow-up instrumental album delivering signature summer-type 90s boom-bap vibes. Featuring sultry narration throughout by Nigerian rapper and fashion stylist Yemoja, Summer Zilla II deepens the series\' warm, soulful atmosphere with tracks like "Return To Summer (Summer Madness)," "Summer Soul," "Definition Of Summer," "Son Of Summer," "Wishing On A Summer Ray," "Black Summer Love," and "Requiem For Summer."',
+                tracklistTitle: 'Full Tracklist',
                 tracks: [
                     'Return To Summer (Summer Madness)',
                     'Summer Soul',
@@ -100,7 +100,8 @@
                     'Summer Break (Skit)',
                     'Summer Society Theme',
                     'Wishing On A Summer Ray',
-                    'Black Summer Love'
+                    'Black Summer Love',
+                    'Requiem For Summer'
                 ]
             }
         },
