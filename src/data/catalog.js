@@ -1,0 +1,118 @@
+(function (global) {
+    'use strict';
+
+    const ns = (global.SummerSeries = global.SummerSeries || {});
+
+    ns.CATALOG = {
+        projects: {
+            sz1: {
+                id: 'sz1',
+                number: '01',
+                title: 'Summer Zilla I',
+                shortTitle: 'Summer Zilla I',
+                year: '2018',
+                label: 'Str8Buttah Productions',
+                format: '10-Track Instrumental Album',
+                cover: 'assets/images/covers/summer-zilla-1.jpg',
+                coverWidth: 1500,
+                coverHeight: 1500,
+                coverAlt: 'Summer Zilla album cover showing a basketball hoop silhouetted by palm trees against a golden-hour sunset sky',
+                bandcampUrl: 'https://str8buttah.bandcamp.com/album/summer-zilla',
+                bandcampAlbumId: '3613615693',
+                bandcampLinkColor: 'E06D3B',
+                synopsis:
+                    'Released in 2018 via Str8Buttah Productions, Summer Zilla is a 10-track sun-soaked instrumental album built for warm days and nostalgic hip-hop vibes. It blends mellow grooves, crisp percussion, and classic crate-digging textures across tracks like "Welcome to Summer," "Beach Cheers," "Vanilla Drenched," and "Dear Summer."',
+                tracklistTitle: 'Full Tracklist',
+                tracks: [
+                    'Welcome to Summer',
+                    'Beach Cheers',
+                    '843645',
+                    'Summer Zilla',
+                    'Beaucoup',
+                    'Summer Camp (Interlude)',
+                    'By Buy Bye',
+                    'Vanilla Drenched',
+                    'You, Me and Summer',
+                    'Dear Summer'
+                ]
+            },
+            pst89: {
+                id: 'pst89',
+                number: '02',
+                title: "Pre Summer Tape '89",
+                shortTitle: "Pre Summer '89",
+                year: '2020',
+                label: 'Str8Buttah Productions',
+                format: '4-Track EP • ~9 Min',
+                cover: 'assets/images/covers/pre-summer-tape-89.jpg',
+                coverWidth: 1200,
+                coverHeight: 1200,
+                coverAlt: "Pre Summer Tape '89 EP cover showing a clear cassette tape with unspooled magnetic ribbon and a rewinding pen on a teal and yellow backdrop",
+                bandcampUrl: 'https://str8buttah.bandcamp.com/album/pre-summer-tape-89',
+                bandcampAlbumId: '232261830',
+                bandcampLinkColor: '3A7D7C',
+                synopsis:
+                    "Released on April 30, 2020 via Str8Buttah Productions, Pre Summer Tape '89 is a 4-track EP described as the musical equivalent of comfort food for hip-hop heads. Clocking in at around 9 minutes, it feels like a polished mix of favorite sounds pulled from stacks of vintage tapes and vinyl, offering a bright, laid-back prelude to summer.",
+                tracklistTitle: 'EP Tracklist',
+                tracks: [
+                    'Less Mondays, More Summer',
+                    'Summertime Plan',
+                    '1000 Lonely Summers',
+                    'Summer Happiness'
+                ]
+            },
+            sz2: {
+                id: 'sz2',
+                number: '03',
+                title: 'Summer Zilla II',
+                shortTitle: 'Summer Zilla II',
+                year: 'Vol. 2',
+                label: 'Str8Buttah Productions',
+                format: 'Instrumental Album',
+                cover: 'assets/images/covers/summer-zilla-2.jpg',
+                coverWidth: 1200,
+                coverHeight: 1200,
+                coverAlt: 'Summer Zilla II album cover featuring a mint vintage camper van parked under coastal palm trees by a blue ocean sky',
+                bandcampUrl: 'https://str8buttah.bandcamp.com/album/summer-zilla-ii',
+                bandcampAlbumId: '1921208568',
+                bandcampLinkColor: 'D4472A',
+                synopsis:
+                    'A follow-up instrumental album delivering signature summer-type 90s boom-bap vibes. Featuring sultry narration throughout by Nigerian rapper and fashion stylist Yemoja, Summer Zilla II deepens the series\' warm, soulful atmosphere with tracks like "Return To Summer (Summer Madness)," "Summer Soul," "Definition Of Summer," "Son Of Summer," "Wishing On A Summer Ray," and "Black Summer Love."',
+                tracklistTitle: 'Highlighted Tracks',
+                tracks: [
+                    'Return To Summer (Summer Madness)',
+                    'Summer Soul',
+                    'Summer Zilla II',
+                    'Definition Of Summer',
+                    'Son Of Summer',
+                    'Summer Break (Skit)',
+                    'Summer Society Theme',
+                    'Wishing On A Summer Ray',
+                    'Black Summer Love'
+                ]
+            }
+        },
+        defaultProjectId: 'sz1',
+        vibeThemeBg: {
+            golden: 'FAF3E8',
+            sunset: 'F8DFC8',
+            night: '171D20'
+        },
+        bookingEmail: 'booking@str8buttah-placeholder.com',
+        links: {
+            merchUrl: '',
+            streaming: [
+                { label: 'Bandcamp', url: 'https://str8buttah.bandcamp.com', live: true },
+                { label: 'Apple Music', url: '', live: false },
+                { label: 'Spotify', url: '', live: false },
+                { label: 'Audiomack', url: '', live: false }
+            ],
+            socials: [
+                { label: 'Instagram', url: '', live: false },
+                { label: 'X / Twitter', url: '', live: false },
+                { label: 'YouTube', url: '', live: false }
+            ]
+        },
+        bioTags: ['90s Boom-Bap', 'Lo-Fi Beat Tapes', 'Crate Digging', 'Str8Buttah']
+    };
+})(window);
