@@ -35,15 +35,26 @@
         return fallbackId;
     }
 
+    function resolveInitialVibe(validVibes) {
+        const savedVibe = safeStorageGet(STORAGE_VIBE_KEY);
+        if (validVibes.includes(savedVibe)) {
+            return savedVibe;
+        }
+        if (global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'night';
+        }
+        return 'golden';
+    }
+
     ns.createStore = function createStore(catalog) {
         const validVibes = Object.keys(catalog.vibeThemeBg);
-        const savedVibe = safeStorageGet(STORAGE_VIBE_KEY);
 
         const state = {
             currentProjectId: resolveInitialProjectId(catalog.projects, catalog.defaultProjectId),
-            vibe: validVibes.includes(savedVibe) ? savedVibe : 'golden',
+            vibe: resolveInitialVibe(validVibes),
             vinylPaused: false,
-            loadedPlayers: {}
+            loadedPlayers: {},
+            embedTracklist: {}
         };
 
         return {
@@ -55,9 +66,35 @@
                 state.currentProjectId = id;
                 return true;
             },
+            syncUrl(id) {
+                if (!catalog.projects[id] || !global.history || typeof global.history.replaceState !== 'function') {
+                    return;
+                }
+                try {
+                    const url = new URL(global.location.href);
+                    url.searchParams.set('tape', id);
+                    global.history.replaceState(null, '', url.toString());
+                } catch (err) {
+                    // Ignore replaceState restrictions on sandboxed/file origins
+                }
+            },
             markPlayerLoaded(id) {
                 if (!catalog.projects[id]) return;
                 state.loadedPlayers[id] = true;
+            },
+            unloadPlayer(id) {
+                delete state.loadedPlayers[id];
+            },
+            unloadOtherPlayers(activeId) {
+                Object.keys(state.loadedPlayers).forEach((id) => {
+                    if (id !== activeId) {
+                        delete state.loadedPlayers[id];
+                    }
+                });
+            },
+            toggleEmbedTracklist(id) {
+                state.embedTracklist[id] = !state.embedTracklist[id];
+                return state.embedTracklist[id];
             },
             setVibe(mode) {
                 if (!validVibes.includes(mode)) return false;

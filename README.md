@@ -51,9 +51,12 @@ the-summer-series-webapp/
 ├── assets/
 │   └── images/
 │       └── covers/
-│           ├── summer-zilla-1.jpg            # Summer Zilla I cover art (1500×1500)
-│           ├── pre-summer-tape-89.jpg        # Pre Summer Tape '89 cover art (1200×1200)
-│           └── summer-zilla-2.jpg            # Summer Zilla II cover art (1200×1200)
+│           ├── summer-zilla-1.jpg            # Summer Zilla I cover art (900×900)
+│           ├── summer-zilla-1-480.jpg        # Summer Zilla I thumbnail (480×480)
+│           ├── pre-summer-tape-89.jpg        # Pre Summer Tape '89 cover art (900×900)
+│           ├── pre-summer-tape-89-480.jpg    # Pre Summer Tape '89 thumbnail (480×480)
+│           ├── summer-zilla-2.jpg            # Summer Zilla II cover art (900×900)
+│           └── summer-zilla-2-480.jpg        # Summer Zilla II thumbnail (480×480)
 └── src/
     ├── styles/
     │   ├── tokens.css                        # Theme palettes (golden, sunset, night), fonts & CSS reset
@@ -99,4 +102,4 @@ All release data and external links are centralized in `src/data/catalog.js` und
 ## Deployment & Performance Notes
 
 - **Static Hosting Ready:** Because there is no build step, the repository can be deployed directly to **GitHub Pages**, **Cloudflare Pages**, **Netlify**, or **Vercel** from the root directory.
-- **Image Optimization Tip:** `assets/images/covers/summer-zilla-1.jpg` is currently `1500×1500` (~1.46 MB). Before production deployment, generating resized WebP variants (e.g., `900×900` / `480×480` with `<picture>` or `srcset`) is recommended to reduce initial page weight while keeping cover art sharp on retina screens.
+- **Responsive Cover Assets:** All three covers are optimized to `900×900` (`115–151 KB`) with `480×480` (`39–51 KB`) `srcset` variants, keeping total image assets under ~550 KB across the entire trilogy.

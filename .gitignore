@@ -1,1 +1,6 @@
-Update the call-to-action cards wit.txt
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+node_modules/

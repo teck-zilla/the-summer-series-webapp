@@ -5,10 +5,12 @@
 
     // Cache mounted Bandcamp embed panels so switching tabs keeps audio playing
     const playerPanelCache = new Map();
+    const EMBED_TIMEOUT_MS = 6000;
 
-    function buildBandcampEmbedUrl(project, vibe, catalog) {
+    function buildBandcampEmbedUrl(project, vibe, tracklistOn, catalog) {
         const bgcol = catalog.vibeThemeBg[vibe] || catalog.vibeThemeBg.golden;
-        return `https://bandcamp.com/EmbeddedPlayer/album=${project.bandcampAlbumId}/size=large/bgcol=${bgcol}/linkcol=${project.bandcampLinkColor}/tracklist=false/transparent=true/`;
+        const tl = tracklistOn ? 'true' : 'false';
+        return `https://bandcamp.com/EmbeddedPlayer/album=${project.bandcampAlbumId}/size=large/bgcol=${bgcol}/linkcol=${project.bandcampLinkColor}/tracklist=${tl}/transparent=true/`;
     }
 
     function createCoverCardNode(project) {
@@ -18,6 +20,8 @@
             <div class="cover-player-card__art">
                 <img
                     src="${project.cover}"
+                    srcset="${project.coverSmall} 480w, ${project.cover} 900w"
+                    sizes="(max-width: 1023px) 90vw, 38vw"
                     alt="${project.coverAlt}"
                     width="${project.coverWidth}"
                     height="${project.coverHeight}"
@@ -39,40 +43,102 @@
         return wrapper;
     }
 
-    function createPlayerEmbedNode(project, vibe, catalog) {
-        const embedUrl = buildBandcampEmbedUrl(project, vibe, catalog);
+    function createPlayerEmbedNode(project, vibe, tracklistOn, catalog) {
+        const embedUrl = buildBandcampEmbedUrl(project, vibe, tracklistOn, catalog);
+        const frameHeight = tracklistOn ? 540 : 470;
         const shell = document.createElement('div');
         shell.className = 'embed-shell';
         shell.innerHTML = `
-            <div class="embed-shell__frame">
-                <div class="embed-shell__loading" aria-hidden="true">
-                    <span class="embed-shell__spinner"></span>
-                    <span>Loading ${project.title} player&hellip;</span>
+            <div class="embed-shell__frame" style="min-height: ${frameHeight}px;">
+                <div class="embed-shell__loading">
+                    <span class="embed-shell__spinner" aria-hidden="true"></span>
+                    <span class="embed-shell__status-text">Loading ${project.title} player&hellip;</span>
+                    <a href="${project.bandcampUrl}" target="_blank" rel="noopener noreferrer" class="embed-shell__fallback-btn" hidden>
+                        Open on Bandcamp &#8599;
+                    </a>
                 </div>
                 <iframe
                     src="${embedUrl}"
+                    style="height: ${frameHeight}px;"
                     seamless
                     allow="autoplay"
+                    referrerpolicy="origin"
                     title="${project.title} Bandcamp Player">
                     <a href="${project.bandcampUrl}">${project.title} by Teck-Zilla</a>
                 </iframe>
             </div>
             <div class="embed-shell__footer">
-                <span class="embed-shell__label">Embedded Bandcamp Player</span>
+                <div class="embed-shell__actions">
+                    <button type="button" class="embed-shell__btn" data-action="toggle-embed-tracks" data-project="${project.id}">
+                        ${tracklistOn ? 'Hide Tracks' : 'Show Tracks'}
+                    </button>
+                    <button type="button" class="embed-shell__btn" data-action="sync-embed-theme" data-project="${project.id}" hidden>
+                        Match Theme
+                    </button>
+                    <button type="button" class="embed-shell__btn" data-action="unload-player" data-project="${project.id}">
+                        Unload
+                    </button>
+                </div>
                 <a href="${project.bandcampUrl}" target="_blank" rel="noopener noreferrer" class="embed-shell__link">
-                    Open on Bandcamp &#8599;
+                    Bandcamp &#8599;
                 </a>
             </div>
         `;
 
         const iframe = shell.querySelector('iframe');
+        const loadingBox = shell.querySelector('.embed-shell__loading');
+        const statusText = shell.querySelector('.embed-shell__status-text');
+        const fallbackBtn = shell.querySelector('.embed-shell__fallback-btn');
+
+        const timeoutId = global.setTimeout(() => {
+            if (shell.classList.contains('is-loaded')) return;
+            shell.classList.add('is-timed-out');
+            if (statusText) {
+                statusText.textContent = 'Player blocked or taking too long to respond.';
+            }
+            if (fallbackBtn) {
+                fallbackBtn.hidden = false;
+            }
+            if (loadingBox) {
+                loadingBox.setAttribute('aria-live', 'polite');
+            }
+        }, EMBED_TIMEOUT_MS);
+
         if (iframe) {
             iframe.addEventListener('load', () => {
+                global.clearTimeout(timeoutId);
+                shell.classList.remove('is-timed-out');
                 shell.classList.add('is-loaded');
             }, { once: true });
         }
 
-        return shell;
+        return { shell, timeoutId };
+    }
+
+    function clearEntryTimer(entry) {
+        if (entry && entry.timeoutId) {
+            global.clearTimeout(entry.timeoutId);
+            entry.timeoutId = null;
+        }
+    }
+
+    function mountCoverCard(entry, project) {
+        clearEntryTimer(entry);
+        entry.panel.replaceChildren(createCoverCardNode(project));
+        entry.hasEmbed = false;
+        entry.vibe = null;
+        entry.tracklist = false;
+    }
+
+    function mountEmbed(entry, project, state, catalog) {
+        clearEntryTimer(entry);
+        const tracklistOn = Boolean(state.embedTracklist[project.id]);
+        const { shell, timeoutId } = createPlayerEmbedNode(project, state.vibe, tracklistOn, catalog);
+        entry.panel.replaceChildren(shell);
+        entry.hasEmbed = true;
+        entry.vibe = state.vibe;
+        entry.tracklist = tracklistOn;
+        entry.timeoutId = timeoutId;
     }
 
     function ensureShowcaseLayout(container) {
@@ -94,20 +160,35 @@
     }
 
     function syncPlayerSlot(playerSlot, project, state, catalog) {
-        let entry = playerPanelCache.get(project.id);
+        // Dispose any background embeds that were unloaded
+        playerPanelCache.forEach((cached, id) => {
+            if (cached.hasEmbed && !state.loadedPlayers[id]) {
+                mountCoverCard(cached, catalog.projects[id]);
+            }
+        });
 
+        let entry = playerPanelCache.get(project.id);
         if (!entry) {
             const panel = document.createElement('div');
             panel.dataset.playerPanel = project.id;
-            panel.appendChild(createCoverCardNode(project));
             playerSlot.appendChild(panel);
-            entry = { panel, hasEmbed: false };
+            entry = { panel, hasEmbed: false, vibe: null, tracklist: false, timeoutId: null };
             playerPanelCache.set(project.id, entry);
+            mountCoverCard(entry, project);
         }
 
-        if (state.loadedPlayers[project.id] && !entry.hasEmbed) {
-            entry.panel.replaceChildren(createPlayerEmbedNode(project, state.vibe, catalog));
-            entry.hasEmbed = true;
+        const shouldHaveEmbed = Boolean(state.loadedPlayers[project.id]);
+        const wantTracklist = Boolean(state.embedTracklist[project.id]);
+
+        if (shouldHaveEmbed && (!entry.hasEmbed || entry.tracklist !== wantTracklist)) {
+            mountEmbed(entry, project, state, catalog);
+        }
+
+        if (entry.hasEmbed) {
+            const themeBtn = entry.panel.querySelector('[data-action="sync-embed-theme"]');
+            if (themeBtn) {
+                themeBtn.hidden = entry.vibe === state.vibe;
+            }
         }
 
         playerPanelCache.forEach((cached, id) => {
@@ -115,13 +196,30 @@
         });
     }
 
-    ns.renderTabs = function renderTabs(catalog, activeId) {
+    ns.refreshEmbedTheme = function refreshEmbedTheme(catalog, state, projectId) {
+        const entry = playerPanelCache.get(projectId);
+        const project = catalog.projects[projectId];
+        if (!entry || !project || !state.loadedPlayers[projectId]) return;
+        mountEmbed(entry, project, state, catalog);
+    };
+
+    ns.syncTurntableState = function syncTurntableState(state) {
+        const anyLoaded = Object.values(state.loadedPlayers).some(Boolean);
+        const vinyl = document.getElementById('hero-vinyl');
+        const badgeDisc = document.getElementById('badge-disc');
+        if (vinyl) vinyl.classList.toggle('is-player-active', anyLoaded);
+        if (badgeDisc) badgeDisc.classList.toggle('is-player-active', anyLoaded);
+    };
+
+    ns.renderTabs = function renderTabs(catalog, state) {
         const tablist = document.getElementById('project-tabs');
         if (!tablist) return;
 
+        const activeId = state.currentProjectId;
         tablist.innerHTML = Object.values(catalog.projects)
             .map((p) => {
                 const isActive = p.id === activeId;
+                const isLoaded = Boolean(state.loadedPlayers[p.id]);
                 const yearHtml = p.year && p.year !== 'Vol. 2'
                     ? ` <span class="tab-btn__year">(${p.year})</span>`
                     : '';
@@ -134,9 +232,11 @@
                         aria-selected="${isActive ? 'true' : 'false'}"
                         aria-controls="project-showcase"
                         tabindex="${isActive ? '0' : '-1'}"
+                        data-loaded="${isLoaded ? 'true' : 'false'}"
                         data-action="select-project"
                         data-project="${p.id}">
-                        ${p.number}. ${p.shortTitle}${yearHtml}
+                        <span class="tab-btn__dot" aria-hidden="true"></span>
+                        <span>${p.number}. ${p.shortTitle}${yearHtml}</span>
                     </button>
                 `;
             })
@@ -151,6 +251,10 @@
         const { playerSlot, detailsSlot } = ensureShowcaseLayout(container);
         syncPlayerSlot(playerSlot, project, state, catalog);
 
+        const moodsHtml = (project.moods || [])
+            .map((m) => `<span class="liner-pill">${m}</span>`)
+            .join('');
+
         const tracksHtml = project.tracks
             .map((track, idx) => `
                 <li class="tracklist__item">
@@ -163,19 +267,33 @@
         detailsSlot.innerHTML = `
             <div>
                 <div class="meta-pills">
-                    <span class="meta-pill meta-pill--accent">${project.year}</span>
+                    <span class="meta-pill meta-pill--accent">${project.releaseDate || project.year}</span>
                     <span class="meta-pill">${project.format}</span>
                 </div>
                 <h3 class="project-title">${project.title}</h3>
-                <p class="project-label">Released via ${project.label}</p>
+                <p class="project-label">${project.credits || `Released via ${project.label}`}</p>
             </div>
             <p class="project-synopsis">${project.synopsis}</p>
+            <div class="liner-notes" aria-label="Release mood tags">${moodsHtml}</div>
             <div class="tracklist-box">
                 <div class="tracklist-box__head">
                     <h4 class="tracklist-box__title">${project.tracklistTitle}</h4>
                     <span class="tracklist-box__count">${project.tracks.length} tracks</span>
                 </div>
                 <ul class="tracklist">${tracksHtml}</ul>
+            </div>
+            <div class="showcase-nav">
+                <div class="showcase-nav__steps">
+                    <button type="button" class="showcase-nav__btn" data-action="prev-project">
+                        &#8592; Prev Tape
+                    </button>
+                    <button type="button" class="showcase-nav__btn" data-action="next-project">
+                        Next Tape &#8594;
+                    </button>
+                </div>
+                <button type="button" class="showcase-nav__btn showcase-nav__btn--share" data-action="share-tape" data-project="${project.id}">
+                    Share Tape Link
+                </button>
             </div>
         `;
 
@@ -184,6 +302,7 @@
         const heroTag = document.getElementById('hero-cover-tag');
         if (heroCover) {
             heroCover.src = project.cover;
+            heroCover.srcset = `${project.coverSmall} 480w, ${project.cover} 900w`;
             heroCover.alt = project.coverAlt;
         }
         if (heroTag) {
@@ -196,9 +315,11 @@
             badgeTitle.textContent = `${project.title} (${project.year})`;
         }
         if (badgeCover) {
-            badgeCover.src = project.cover;
+            badgeCover.src = project.coverSmall || project.cover;
             badgeCover.alt = '';
         }
+
+        ns.syncTurntableState(state);
     };
 
     ns.renderOverviewCards = function renderOverviewCards(catalog) {
@@ -211,6 +332,8 @@
                     <div class="trilogy-card__cover">
                         <img
                             src="${p.cover}"
+                            srcset="${p.coverSmall} 480w, ${p.cover} 900w"
+                            sizes="(max-width: 767px) 92vw, 31vw"
                             alt="${p.coverAlt}"
                             width="${p.coverWidth}"
                             height="${p.coverHeight}"

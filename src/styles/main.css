@@ -458,6 +458,10 @@
     }
 }
 
+.vinyl-disc.is-player-active {
+    box-shadow: 0 0 0 3px var(--accent-primary), 0 20px 40px -10px rgba(0, 0, 0, 0.45);
+}
+
 .vinyl-groove {
     position: absolute;
     border-radius: 50%;
@@ -564,6 +568,9 @@
 }
 
 .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     padding: 0.6rem 1rem;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-color);
@@ -575,6 +582,23 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-btn__dot {
+    display: none;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--accent-secondary);
+    flex-shrink: 0;
+}
+
+.tab-btn[data-loaded="true"] .tab-btn__dot {
+    display: inline-block;
+}
+
+.tab-btn[aria-selected="true"][data-loaded="true"] .tab-btn__dot {
+    background-color: #FFFBF4;
 }
 
 .tab-btn:hover {
@@ -768,6 +792,30 @@
     opacity: 0;
 }
 
+.embed-shell.is-timed-out .embed-shell__loading {
+    z-index: 2;
+    pointer-events: auto;
+    padding: 1.5rem;
+    text-align: center;
+    background-color: var(--bg-card);
+}
+
+.embed-shell.is-timed-out .embed-shell__spinner {
+    display: none;
+}
+
+.embed-shell__fallback-btn {
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-primary);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 .embed-shell__spinner {
     width: 1.5rem;
     height: 1.5rem;
@@ -791,9 +839,40 @@
     background-color: var(--bg-secondary);
     border-top: 1px solid var(--border-color);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+}
+
+.embed-shell__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.embed-shell__btn {
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.embed-shell__btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.embed-shell__btn[hidden],
+.embed-shell__fallback-btn[hidden] {
+    display: none;
 }
 
 .embed-shell__label {
@@ -869,6 +948,61 @@
     color: var(--text-muted);
     font-size: 1rem;
     line-height: 1.7;
+}
+
+.liner-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.liner-pill {
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    border: 1px dashed var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.showcase-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+}
+
+.showcase-nav__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.showcase-nav__btn {
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.showcase-nav__btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.showcase-nav__btn--share:hover {
+    border-color: var(--accent-secondary);
+    color: var(--accent-secondary);
 }
 
 .tracklist-box {
@@ -1369,6 +1503,16 @@
     pointer-events: none;
     display: flex;
     justify-content: center;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.floating-badge-wrap.is-hidden {
+    opacity: 0;
+    transform: translateY(1rem);
+}
+
+.floating-badge-wrap.is-hidden .floating-badge {
+    pointer-events: none;
 }
 
 @media (min-width: 640px) {
@@ -1401,6 +1545,10 @@
     overflow: hidden;
     flex-shrink: 0;
     border: 1px solid var(--accent-primary);
+}
+
+.floating-badge__disc.is-player-active {
+    box-shadow: 0 0 0 2px var(--accent-secondary);
 }
 
 .floating-badge__disc img {
