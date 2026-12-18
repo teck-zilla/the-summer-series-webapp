@@ -12,7 +12,7 @@ Built for warm crate-digging aesthetics and instant static loading, the site pai
 | --- | --- | --- | --- | --- | --- |
 | `01` | **Summer Zilla I** | 2018 | 10-Track Instrumental Album | 10 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/summer-zilla) |
 | `02` | **Pre Summer Tape '89** | 2020 | 4-Track EP (~9 Min) | 4 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/pre-summer-tape-89) |
-| `03` | **Summer Zilla II** | Vol. 2 | 10-Track Instrumental Album | 10 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/summer-zilla-ii) |
+| `03` | **Summer Zilla II** | 2024 | 10-Track Instrumental Album | 10 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/summer-zilla-ii) |
 
 ---
 

@@ -244,7 +244,7 @@
             .map((p) => {
                 const isActive = p.id === activeId;
                 const isLoaded = Boolean(state.loadedPlayers[p.id]);
-                const yearHtml = p.year && p.year !== 'Vol. 2'
+                const yearHtml = p.year
                     ? ` <span class="tab-btn__year">(${p.year})</span>`
                     : '';
                 return `
