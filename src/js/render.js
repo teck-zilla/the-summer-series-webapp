@@ -213,11 +213,17 @@
         if (badgeDisc) badgeDisc.classList.toggle('is-player-active', anyLoaded);
     };
 
+    function getProjectsBySeries(catalog, seriesId) {
+        return Object.values(catalog.projects).filter((p) => p.series === seriesId);
+    }
+
     ns.renderHeroPips = function renderHeroPips(catalog, activeId) {
         const pips = document.getElementById('hero-sleeve-pips');
         if (!pips) return;
 
-        pips.innerHTML = Object.values(catalog.projects)
+        const activeProject = catalog.projects[activeId];
+        const activeSeries = activeProject ? activeProject.series : 'summer';
+        pips.innerHTML = getProjectsBySeries(catalog, activeSeries)
             .map((p) => {
                 const active = p.id === activeId;
                 return `
@@ -236,11 +242,19 @@
     };
 
     ns.renderTabs = function renderTabs(catalog, state) {
+        const activeId = state.currentProjectId;
+        const activeProject = catalog.projects[activeId];
+        const activeSeries = activeProject ? activeProject.series : 'summer';
+
+        document.querySelectorAll('#series-switcher .series-btn').forEach((btn) => {
+            const matches = btn.getAttribute('data-series') === activeSeries;
+            btn.setAttribute('aria-pressed', matches ? 'true' : 'false');
+        });
+
         const tablist = document.getElementById('project-tabs');
         if (!tablist) return;
 
-        const activeId = state.currentProjectId;
-        tablist.innerHTML = Object.values(catalog.projects)
+        tablist.innerHTML = getProjectsBySeries(catalog, activeSeries)
             .map((p) => {
                 const isActive = p.id === activeId;
                 const isLoaded = Boolean(state.loadedPlayers[p.id]);
@@ -384,11 +398,11 @@
         ns.syncTurntableState(state);
     };
 
-    ns.renderOverviewCards = function renderOverviewCards(catalog) {
-        const container = document.getElementById('overview-cards');
+    function renderTrilogyGrid(containerId, projects, showReleaseDate) {
+        const container = document.getElementById(containerId);
         if (!container) return;
 
-        container.innerHTML = Object.values(catalog.projects)
+        container.innerHTML = projects
             .map((p) => `
                 <article class="trilogy-card cassette-shadow">
                     <div class="trilogy-card__cover">
@@ -406,7 +420,7 @@
                         <div>
                             <div class="trilogy-card__meta">
                                 <span>Vol. ${p.number}</span>
-                                <span>${p.year}</span>
+                                <span>${showReleaseDate ? (p.releaseDate || p.year) : p.year}</span>
                             </div>
                             <h3 class="trilogy-card__title">${p.title}</h3>
                             <p class="trilogy-card__synopsis">${p.synopsis}</p>
@@ -419,6 +433,14 @@
                 </article>
             `)
             .join('');
+    }
+
+    ns.renderOverviewCards = function renderOverviewCards(catalog) {
+        renderTrilogyGrid('overview-cards', getProjectsBySeries(catalog, 'summer'), false);
+    };
+
+    ns.renderSoulTrilogyCards = function renderSoulTrilogyCards(catalog) {
+        renderTrilogyGrid('soul-cards', getProjectsBySeries(catalog, 'soul'), true);
     };
 
     ns.renderBioTags = function renderBioTags(catalog) {

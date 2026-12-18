@@ -7,6 +7,7 @@
         projects: {
             sz1: {
                 id: 'sz1',
+                series: 'summer',
                 number: '01',
                 title: 'Summer Zilla I',
                 shortTitle: 'Summer Zilla I',
@@ -42,6 +43,7 @@
             },
             pst89: {
                 id: 'pst89',
+                series: 'summer',
                 number: '02',
                 title: "Pre Summer Tape '89",
                 shortTitle: "Pre Summer '89",
@@ -71,6 +73,7 @@
             },
             sz2: {
                 id: 'sz2',
+                series: 'summer',
                 number: '03',
                 title: 'Summer Zilla II',
                 shortTitle: 'Summer Zilla II',
@@ -103,7 +106,113 @@
                     'Black Summer Love',
                     'Requiem For Summer'
                 ]
+            },
+            souledOff: {
+                id: 'souledOff',
+                series: 'soul',
+                number: '01',
+                title: 'Souled Off: A Dedication To Molly Molls',
+                shortTitle: 'Souled Off',
+                year: '2013',
+                label: 'Str8Buttah Productions',
+                format: '11-Track Beat Tape',
+                cover: 'assets/images/covers/souled-off.jpg',
+                coverSmall: 'assets/images/covers/souled-off-480.jpg',
+                coverWidth: 900,
+                coverHeight: 900,
+                coverAlt: 'Souled Off: A Dedication To Molly Molls cover showing Teck-Zilla in a suit and cap against a retro halftone dot backdrop with Str8Buttah and thewordisbond.com logos',
+                releaseDate: 'July 3, 2013',
+                credits: 'Produced & Mixed by Teck-Zilla • Mastered by Jemi Satinayah',
+                moods: ['Soul Samples', 'Hard Beat Breaks', 'Debut Collection'],
+                bandcampUrl: 'https://str8buttah.bandcamp.com/album/souled-off-a-dedication-to-molly-molls',
+                bandcampAlbumId: '2284438484',
+                bandcampLinkColor: '2A636E',
+                synopsis:
+                    'Presented by Str8Buttah Productions in conjunction with thewordisbond.com, Souled Off: A Dedication To Molly Molls is an 11-track love-themed instrumental collection built from rich soul samples and hard beat breaks—reflecting on love, lust, heartbreak, and solitude.',
+                tracklistTitle: 'Full Tracklist',
+                tracks: [
+                    'Love Is Waiting',
+                    'Never Say Never',
+                    'Pieces Of A Broken Heart',
+                    'Souled Off',
+                    'And She Said',
+                    'Summer Of Fall',
+                    'All Kosher',
+                    'Fall Of Summer',
+                    'To You',
+                    'Still Waiting, For Love?',
+                    'Let Me'
+                ]
+            },
+            jetSoul: {
+                id: 'jetSoul',
+                series: 'soul',
+                number: '02',
+                title: 'Jet Soul Musique',
+                shortTitle: 'Jet Soul Musique',
+                year: '2018',
+                label: 'Str8Buttah Productions',
+                format: '5-Track Instrumental EP',
+                cover: 'assets/images/covers/jet-soul-musique.jpg',
+                coverSmall: 'assets/images/covers/jet-soul-musique-480.jpg',
+                coverWidth: 900,
+                coverHeight: 900,
+                coverAlt: 'Jet Soul Musique cover featuring glowing white digital aircraft cabin display text and illuminated no-smoking and seatbelt icons',
+                releaseDate: 'January 19, 2018',
+                credits: 'Produced by Teck-Zilla • Str8Buttah Productions',
+                moods: ['Travel Soundtrack', '5-Track EP', 'In-Flight Vibes'],
+                bandcampUrl: 'https://str8buttah.bandcamp.com/album/jet-soul-musique',
+                bandcampAlbumId: '1727300689',
+                bandcampLinkColor: '3A7D7C',
+                synopsis:
+                    'Inspired by frequent flights between Montreal, London, and Lagos, Jet Soul Musique is a 5-track instrumental EP crafted as a seamless soundtrack to the flight process—from takeoff and inflight cruising through turbulence to landing gear touch-down.',
+                tracklistTitle: 'EP Tracklist',
+                tracks: [
+                    'Take Off Musique',
+                    'In Flight Musique',
+                    'Turbulence Musique',
+                    'AutoPilot Musique',
+                    'Landing Gear Musique'
+                ]
+            },
+            soulButtah: {
+                id: 'soulButtah',
+                series: 'soul',
+                number: '03',
+                title: 'Soul Buttah',
+                shortTitle: 'Soul Buttah',
+                year: '2018',
+                label: 'Str8Buttah Productions',
+                format: '8-Track Beat Tape',
+                cover: 'assets/images/covers/soul-buttah.jpg',
+                coverSmall: 'assets/images/covers/soul-buttah-480.jpg',
+                coverWidth: 900,
+                coverHeight: 900,
+                coverAlt: 'Soul Buttah cover art showing three stacked sticks of parchment-wrapped butter labeled Soul Buttah beside a stack of vinyl records',
+                releaseDate: 'April 5, 2018',
+                credits: 'Produced by Teck-Zilla • Str8Buttah Productions',
+                moods: ['Soulful Boom-Bap', 'Beat Switches', 'Full Circle Sequel'],
+                bandcampUrl: 'https://str8buttah.bandcamp.com/album/soul-buttah',
+                bandcampAlbumId: '899461032',
+                bandcampLinkColor: 'E06D3B',
+                synopsis:
+                    'The direct sequel to Teck-Zilla\'s debut Souled Off: A Dedication To Molly Molls, Soul Buttah blends buttery smooth soul instrumentals and classic boom-bap with subtle trap-leaning textures and beat-switches across standout cuts like "Soul Buttah Medley" and "Northwood Soul."',
+                tracklistTitle: 'Full Tracklist',
+                tracks: [
+                    'Soul Intro',
+                    'Beat Cheese',
+                    'Soul Buttah Medley',
+                    'Butterfly Dreams',
+                    'To Damita Jo, With Love',
+                    'Northwood Soul',
+                    'Soul Retro',
+                    'Sugars And Butters'
+                ]
             }
+        },
+        seriesMeta: {
+            summer: { id: 'summer', label: 'Summer Series' },
+            soul: { id: 'soul', label: 'Soul Trilogy' }
         },
         defaultProjectId: 'sz1',
         vibeThemeBg: {

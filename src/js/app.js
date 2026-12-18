@@ -260,6 +260,7 @@
         ns.renderTabs(catalog, store.getState());
         ns.renderShowcase(catalog, store.getState(), store);
         ns.renderOverviewCards(catalog);
+        ns.renderSoulTrilogyCards(catalog);
         ns.renderBioTags(catalog);
         ns.renderLinkChips(catalog);
         initFloatingBadgeObserver();
@@ -357,6 +358,15 @@
             const projectId = target.getAttribute('data-project');
 
             switch (action) {
+                case 'switch-series': {
+                    const seriesId = target.getAttribute('data-series');
+                    const firstInSeries = Object.values(catalog.projects).find((p) => p.series === seriesId);
+                    if (firstInSeries) {
+                        store.clearHighlightedTrack();
+                        selectProject(firstInSeries.id, false, true, true);
+                    }
+                    break;
+                }
                 case 'select-project':
                     store.clearHighlightedTrack();
                     selectProject(projectId, false, true, true);
@@ -494,10 +504,13 @@
             if (document.querySelector('dialog[open]')) return;
 
             if (event.key === '1' || event.key === '2' || event.key === '3') {
-                const targetId = projectIds[Number(event.key) - 1];
-                if (targetId) {
+                const currentProject = catalog.projects[store.getState().currentProjectId];
+                const activeSeries = currentProject ? currentProject.series : 'summer';
+                const seriesProjects = Object.values(catalog.projects).filter((p) => p.series === activeSeries);
+                const targetProject = seriesProjects[Number(event.key) - 1];
+                if (targetProject) {
                     store.clearHighlightedTrack();
-                    selectProject(targetId, false, true, true);
+                    selectProject(targetProject.id, false, true, true);
                 }
                 return;
             }

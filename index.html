@@ -46,7 +46,8 @@
 
             <nav class="site-nav" aria-label="Primary Navigation">
                 <a href="#projects">Projects</a>
-                <a href="#overview">Catalog</a>
+                <a href="#overview">Summer Trilogy</a>
+                <a href="#soul-trilogy">Soul Trilogy</a>
                 <a href="#bio">Bio</a>
                 <a href="#links">Merch &amp; Links</a>
             </nav>
@@ -56,7 +57,8 @@
                     <summary class="mobile-nav__trigger" aria-label="Toggle Menu">Menu</summary>
                     <nav class="mobile-nav__menu" aria-label="Mobile Navigation">
                         <a href="#projects">Projects</a>
-                        <a href="#overview">Catalog</a>
+                        <a href="#overview">Summer Trilogy</a>
+                        <a href="#soul-trilogy">Soul Trilogy</a>
                         <a href="#bio">Bio</a>
                         <a href="#links">Merch &amp; Links</a>
                     </nav>
@@ -183,8 +185,18 @@
                     <h2 class="section-title">Select a Project</h2>
                 </div>
 
-                <div id="project-tabs" class="project-tabs" role="tablist" aria-label="Summer Series Projects">
-                    <!-- Populated via src/js/render.js -->
+                <div class="showcase-header__controls">
+                    <div id="series-switcher" class="series-switcher" role="group" aria-label="Trilogy Switcher">
+                        <button type="button" class="series-btn" data-action="switch-series" data-series="summer" aria-pressed="true">
+                            Summer Series
+                        </button>
+                        <button type="button" class="series-btn" data-action="switch-series" data-series="soul" aria-pressed="false">
+                            Soul Trilogy
+                        </button>
+                    </div>
+                    <div id="project-tabs" class="project-tabs" role="tablist" aria-label="Selected Trilogy Projects">
+                        <!-- Populated via src/js/render.js -->
+                    </div>
                 </div>
             </div>
 
@@ -207,6 +219,19 @@
             </div>
 
             <div id="overview-cards" class="trilogy-grid">
+                <!-- Populated via src/js/render.js -->
+            </div>
+        </section>
+
+        <!-- THE SOUL TRILOGY CHRONOLOGICAL CARDS -->
+        <section id="soul-trilogy" class="container section">
+            <div class="overview-head">
+                <p class="eyebrow eyebrow--teal">Companion Series &bull; 2013&ndash;2018</p>
+                <h2 class="section-title">The Soul Trilogy</h2>
+                <p class="overview-head__sub">Chronological soul-sampled beat tapes&mdash;select any release to load its tracks and Bandcamp player above.</p>
+            </div>
+
+            <div id="soul-cards" class="trilogy-grid">
                 <!-- Populated via src/js/render.js -->
             </div>
         </section>
@@ -246,7 +271,7 @@
                         <dl class="epk-drawer__grid">
                             <div>
                                 <dt>Series Span</dt>
-                                <dd>2018 &ndash; 2024 (3 Releases, 24 Tracks)</dd>
+                                <dd>Summer Series: 2018&ndash;2024 (24 Tracks) &bull; Soul Trilogy: 2013&ndash;2018 (24 Tracks)</dd>
                             </div>
                             <div>
                                 <dt>Imprint</dt>

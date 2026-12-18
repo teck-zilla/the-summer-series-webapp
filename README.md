@@ -14,6 +14,14 @@ Built for warm crate-digging aesthetics and instant static loading, the site pai
 | `02` | **Pre Summer Tape '89** | 2020 | 4-Track EP (~9 Min) | 4 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/pre-summer-tape-89) |
 | `03` | **Summer Zilla II** | 2024 | 10-Track Instrumental Album | 10 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/summer-zilla-ii) |
 
+### The Soul Trilogy (Companion Series)
+
+| # | Release | Release Date | Format | Tracklist | Bandcamp |
+| --- | --- | --- | --- | --- | --- |
+| `01` | **Souled Off: A Dedication To Molly Molls** | July 3, 2013 | 11-Track Beat Tape | 11 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/souled-off-a-dedication-to-molly-molls) |
+| `02` | **Jet Soul Musique** | January 19, 2018 | 5-Track Instrumental EP | 5 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/jet-soul-musique) |
+| `03` | **Soul Buttah** | April 5, 2018 | 8-Track Beat Tape | 8 tracks | [Listen on Bandcamp](https://str8buttah.bandcamp.com/album/soul-buttah) |
+
 ---
 
 ## Features
@@ -24,7 +32,7 @@ Built for warm crate-digging aesthetics and instant static loading, the site pai
   - Lazy-loads the official **Bandcamp EmbeddedPlayer** `<iframe>` only when **Load Bandcamp Player** is clicked.
   - Caches mounted Bandcamp `<iframe>` elements per project so switching tabs does not interrupt playback.
 - **Hero Sleeve + Spinning Vinyl Stage:** Syncs the hero album sleeve, `01 / 02 / 03` quick-flip pips, and floating "Selected Tape" badge with the currently selected release, plus **Pause / Resume Spin**, a synthesized Web Audio **Vinyl Crackle** toggle (0 KB audio), and click-to-zoom cover lightbox (`<dialog>`).
-- **Crate Digging & Favorites:** Pin favorite tracks across the trilogy (persisted in `localStorage` with one-click **Copy Picks**), or hit **Crate Dig** (`D`) to jump to a random track across all 24 beats.
+- **Crate Digging & Favorites:** Pin favorite tracks across both trilogies (persisted in `localStorage` with one-click **Copy Picks**), or hit **Crate Dig** (`D`) to jump to a random track across all 48 beats.
 - **Chronological Trilogy Grid & EPK Drawer:** Overview cards with cover artwork that jump directly to any release, paired with a zero-JS `<details>` **EPK & Series Quick Facts** drawer and direct `mailto:` + clipboard booking actions.
 - **Deep-Link & Share Support:** Supports `?tape=` / `#id` deep-links, View Transitions on tab switches, and native OS share (`navigator.share`) with clipboard fallback.
 - **Accessibility & Shortcuts:** Keyboard `ArrowLeft` / `ArrowRight` navigation on project tabs, single-key shortcuts (`1`–`3`, `V`, `R`, `C`, `D`, `?`), `IntersectionObserver` scroll-spy & badge auto-hide, and `prefers-reduced-motion` support.
@@ -57,7 +65,13 @@ the-summer-series-webapp/
 │           ├── pre-summer-tape-89.jpg        # Pre Summer Tape '89 cover art (900×900)
 │           ├── pre-summer-tape-89-480.jpg    # Pre Summer Tape '89 thumbnail (480×480)
 │           ├── summer-zilla-2.jpg            # Summer Zilla II cover art (900×900)
-│           └── summer-zilla-2-480.jpg        # Summer Zilla II thumbnail (480×480)
+│           ├── summer-zilla-2-480.jpg        # Summer Zilla II thumbnail (480×480)
+│           ├── souled-off.jpg                # Souled Off cover art (900×900)
+│           ├── souled-off-480.jpg            # Souled Off thumbnail (480×480)
+│           ├── jet-soul-musique.jpg          # Jet Soul Musique cover art (900×900)
+│           ├── jet-soul-musique-480.jpg      # Jet Soul Musique thumbnail (480×480)
+│           ├── soul-buttah.jpg               # Soul Buttah cover art (900×900)
+│           └── soul-buttah-480.jpg           # Soul Buttah thumbnail (480×480)
 └── src/
     ├── styles/
     │   ├── tokens.css                        # Theme palettes (golden, sunset, night), fonts & CSS reset
