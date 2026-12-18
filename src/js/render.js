@@ -18,14 +18,17 @@
         wrapper.className = 'cover-player-card';
         wrapper.innerHTML = `
             <div class="cover-player-card__art">
-                <img
-                    src="${project.cover}"
-                    srcset="${project.coverSmall} 480w, ${project.cover} 900w"
-                    sizes="(max-width: 1023px) 90vw, 38vw"
-                    alt="${project.coverAlt}"
-                    width="${project.coverWidth}"
-                    height="${project.coverHeight}"
-                    decoding="async">
+                <button type="button" class="cover-zoom-btn" data-action="open-lightbox" data-project="${project.id}" aria-label="View full ${project.title} cover artwork">
+                    <img
+                        src="${project.cover}"
+                        srcset="${project.coverSmall} 480w, ${project.cover} 900w"
+                        sizes="(max-width: 1023px) 90vw, 38vw"
+                        alt="${project.coverAlt}"
+                        width="${project.coverWidth}"
+                        height="${project.coverHeight}"
+                        decoding="async">
+                    <span class="cover-zoom-hint" aria-hidden="true">Zoom Cover</span>
+                </button>
                 <div class="cover-player-card__meta">
                     <span class="cover-pill">Tape ${project.number} &bull; ${project.year}</span>
                     <span class="cover-pill">${project.label}</span>
@@ -160,7 +163,6 @@
     }
 
     function syncPlayerSlot(playerSlot, project, state, catalog) {
-        // Dispose any background embeds that were unloaded
         playerPanelCache.forEach((cached, id) => {
             if (cached.hasEmbed && !state.loadedPlayers[id]) {
                 mountCoverCard(cached, catalog.projects[id]);
@@ -211,6 +213,28 @@
         if (badgeDisc) badgeDisc.classList.toggle('is-player-active', anyLoaded);
     };
 
+    ns.renderHeroPips = function renderHeroPips(catalog, activeId) {
+        const pips = document.getElementById('hero-sleeve-pips');
+        if (!pips) return;
+
+        pips.innerHTML = Object.values(catalog.projects)
+            .map((p) => {
+                const active = p.id === activeId;
+                return `
+                    <button
+                        type="button"
+                        class="sleeve-pip"
+                        data-action="select-project"
+                        data-project="${p.id}"
+                        aria-pressed="${active ? 'true' : 'false'}"
+                        title="Preview ${p.title}">
+                        ${p.number}
+                    </button>
+                `;
+            })
+            .join('');
+    };
+
     ns.renderTabs = function renderTabs(catalog, state) {
         const tablist = document.getElementById('project-tabs');
         if (!tablist) return;
@@ -243,7 +267,7 @@
             .join('');
     };
 
-    ns.renderShowcase = function renderShowcase(catalog, state) {
+    ns.renderShowcase = function renderShowcase(catalog, state, store) {
         const project = catalog.projects[state.currentProjectId];
         const container = document.getElementById('project-showcase');
         if (!project || !container) return;
@@ -255,13 +279,33 @@
             .map((m) => `<span class="liner-pill">${m}</span>`)
             .join('');
 
+        const favCount = Object.keys(state.favorites || {}).length;
         const tracksHtml = project.tracks
-            .map((track, idx) => `
-                <li class="tracklist__item">
-                    <span class="tracklist__num">${String(idx + 1).padStart(2, '0')}</span>
-                    <span>${track}</span>
-                </li>
-            `)
+            .map((track, idx) => {
+                const isFav = store ? store.isFavorite(project.id, idx) : false;
+                const isPick = Boolean(
+                    state.highlightedTrack &&
+                    state.highlightedTrack.projectId === project.id &&
+                    state.highlightedTrack.trackIdx === idx
+                );
+                return `
+                    <li class="tracklist__item${isPick ? ' is-crate-pick' : ''}" data-track-row="${project.id}:${idx}">
+                        <span class="tracklist__num">${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="tracklist__name">${track}</span>
+                        <button
+                            type="button"
+                            class="track-fav-btn${isFav ? ' is-favorite' : ''}"
+                            data-action="toggle-favorite"
+                            data-project="${project.id}"
+                            data-track-idx="${idx}"
+                            aria-pressed="${isFav ? 'true' : 'false'}"
+                            aria-label="${isFav ? 'Remove' : 'Save'} ${track} from favorites"
+                            title="${isFav ? 'Saved beat' : 'Pin favorite beat'}">
+                            ${isFav ? '&#9829;' : '&#9825;'}
+                        </button>
+                    </li>
+                `;
+            })
             .join('');
 
         detailsSlot.innerHTML = `
@@ -278,7 +322,16 @@
             <div class="tracklist-box">
                 <div class="tracklist-box__head">
                     <h4 class="tracklist-box__title">${project.tracklistTitle}</h4>
-                    <span class="tracklist-box__count">${project.tracks.length} tracks</span>
+                    <div class="tracklist-box__meta">
+                        <button
+                            type="button"
+                            class="tracklist-picks-btn"
+                            data-action="copy-favorites"
+                            ${favCount === 0 ? 'hidden' : ''}>
+                            Copy Picks (${favCount})
+                        </button>
+                        <span class="tracklist-box__count">${project.tracks.length} tracks</span>
+                    </div>
                 </div>
                 <ul class="tracklist">${tracksHtml}</ul>
             </div>
@@ -290,6 +343,9 @@
                     <button type="button" class="showcase-nav__btn" data-action="next-project">
                         Next Tape &#8594;
                     </button>
+                    <button type="button" class="showcase-nav__btn showcase-nav__btn--dig" data-action="crate-dig">
+                        &#127922; Crate Dig
+                    </button>
                 </div>
                 <button type="button" class="showcase-nav__btn showcase-nav__btn--share" data-action="share-tape" data-project="${project.id}">
                     Share Tape Link
@@ -297,9 +353,10 @@
             </div>
         `;
 
-        // Sync hero sleeve & floating badge with selected tape
+        // Sync hero sleeve, quick-flip pips & floating badge with selected tape
         const heroCover = document.getElementById('hero-cover-img');
         const heroTag = document.getElementById('hero-cover-tag');
+        const heroSleeveBtn = document.getElementById('hero-sleeve-btn');
         if (heroCover) {
             heroCover.src = project.cover;
             heroCover.srcset = `${project.coverSmall} 480w, ${project.cover} 900w`;
@@ -308,6 +365,11 @@
         if (heroTag) {
             heroTag.textContent = `${project.number} • ${project.shortTitle}`;
         }
+        if (heroSleeveBtn) {
+            heroSleeveBtn.setAttribute('data-project', project.id);
+        }
+
+        ns.renderHeroPips(catalog, project.id);
 
         const badgeTitle = document.getElementById('badge-title');
         const badgeCover = document.getElementById('badge-cover-img');
@@ -387,6 +449,30 @@
         const socialsEl = document.getElementById('socials-chips');
         if (streamingEl) streamingEl.innerHTML = renderChips(catalog.links.streaming);
         if (socialsEl) socialsEl.innerHTML = renderChips(catalog.links.socials);
+    };
+
+    ns.openCoverLightbox = function openCoverLightbox(project) {
+        const dialog = document.getElementById('cover-lightbox');
+        if (!dialog || !project) return;
+
+        const img = document.getElementById('lightbox-img');
+        const title = document.getElementById('lightbox-title');
+        const meta = document.getElementById('lightbox-meta');
+        const link = document.getElementById('lightbox-bandcamp');
+
+        if (img) {
+            img.src = project.cover;
+            img.alt = project.coverAlt;
+        }
+        if (title) title.textContent = `${project.title} (${project.year})`;
+        if (meta) meta.textContent = project.credits || project.label;
+        if (link) link.href = project.bandcampUrl;
+
+        if (typeof dialog.showModal === 'function') {
+            if (!dialog.open) dialog.showModal();
+        } else {
+            dialog.setAttribute('open', '');
+        }
     };
 
     ns.applyVibe = function applyVibe(mode) {

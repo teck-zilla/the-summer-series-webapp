@@ -23,10 +23,11 @@ Built for warm crate-digging aesthetics and instant static loading, the site pai
   - Displays high-res cover artwork first to keep initial page load fast.
   - Lazy-loads the official **Bandcamp EmbeddedPlayer** `<iframe>` only when **Load Bandcamp Player** is clicked.
   - Caches mounted Bandcamp `<iframe>` elements per project so switching tabs does not interrupt playback.
-- **Hero Sleeve + Spinning Vinyl Stage:** Syncs the hero album sleeve and floating "Selected Tape" badge with the currently selected release, with a **Pause / Resume Spin** toggle.
-- **Chronological Trilogy Grid:** Overview cards with cover artwork that jump directly to and load any release in the showcase.
-- **Deep-Link Support:** Supports loading a specific release on startup via query string (`?tape=sz1`, `?tape=pst89`, `?tape=sz2`) or URL hash (`#sz1`, `#pst89`, `#sz2`).
-- **Accessibility & Motion Care:** Keyboard `ArrowLeft` / `ArrowRight` navigation on project tabs, ARIA attributes (`role="tablist"`, `role="tabpanel"`, `aria-pressed`), visible focus outlines, and `prefers-reduced-motion` support.
+- **Hero Sleeve + Spinning Vinyl Stage:** Syncs the hero album sleeve, `01 / 02 / 03` quick-flip pips, and floating "Selected Tape" badge with the currently selected release, plus **Pause / Resume Spin**, a synthesized Web Audio **Vinyl Crackle** toggle (0 KB audio), and click-to-zoom cover lightbox (`<dialog>`).
+- **Crate Digging & Favorites:** Pin favorite tracks across the trilogy (persisted in `localStorage` with one-click **Copy Picks**), or hit **Crate Dig** (`D`) to jump to a random track across all 24 beats.
+- **Chronological Trilogy Grid & EPK Drawer:** Overview cards with cover artwork that jump directly to any release, paired with a zero-JS `<details>` **EPK & Series Quick Facts** drawer and direct `mailto:` + clipboard booking actions.
+- **Deep-Link & Share Support:** Supports `?tape=` / `#id` deep-links, View Transitions on tab switches, and native OS share (`navigator.share`) with clipboard fallback.
+- **Accessibility & Shortcuts:** Keyboard `ArrowLeft` / `ArrowRight` navigation on project tabs, single-key shortcuts (`1`–`3`, `V`, `R`, `C`, `D`, `?`), `IntersectionObserver` scroll-spy & badge auto-hide, and `prefers-reduced-motion` support.
 - **Direct `file://` & HTTP Compatibility:** Uses deferred classic scripts under a clean `window.SummerSeries` namespace so the site works both when double-clicking `index.html` locally and when served over HTTP/HTTPS.
 
 ---
@@ -64,9 +65,10 @@ the-summer-series-webapp/
     ├── data/
     │   └── catalog.js                        # Single source of truth: releases, tracks, covers & links
     └── js/
-        ├── state.js                          # Store for active tape, vibe persistence & loaded players
-        ├── render.js                         # View renderers, hero/badge sync & Bandcamp iframe cache
-        └── app.js                            # Delegated click/keyboard handlers, clipboard & toast UI
+        ├── state.js                          # Store for active tape, vibe, favorites & player state
+        ├── audio.js                          # Lazy Web Audio API synthesized vinyl crackle (0 KB)
+        ├── render.js                         # View renderers, lightbox, hero/badge & iframe cache
+        └── app.js                            # Delegated events, shortcuts, scroll-spy & cover tilt
 ```
 
 ---

@@ -27,6 +27,7 @@
     <!-- Deferred SPA Modules (compatible with both file:// and HTTP) -->
     <script defer src="src/data/catalog.js"></script>
     <script defer src="src/js/state.js"></script>
+    <script defer src="src/js/audio.js"></script>
     <script defer src="src/js/render.js"></script>
     <script defer src="src/js/app.js"></script>
 </head>
@@ -50,19 +51,31 @@
                 <a href="#links">Merch &amp; Links</a>
             </nav>
 
-            <div class="vibe-switcher" role="group" aria-label="Vibe Mode Switcher">
-                <button type="button" class="vibe-btn" data-vibe="golden" aria-pressed="true" title="Golden Hour">
-                    <span aria-hidden="true">&#9728;&#65039;</span>
-                    <span class="vibe-btn__label">Golden</span>
-                </button>
-                <button type="button" class="vibe-btn" data-vibe="sunset" aria-pressed="false" title="Sunset">
-                    <span aria-hidden="true">&#127749;</span>
-                    <span class="vibe-btn__label">Sunset</span>
-                </button>
-                <button type="button" class="vibe-btn" data-vibe="night" aria-pressed="false" title="Late Night Lo-Fi">
-                    <span aria-hidden="true">&#127769;</span>
-                    <span class="vibe-btn__label">Night</span>
-                </button>
+            <div class="header-actions">
+                <details class="mobile-nav">
+                    <summary class="mobile-nav__trigger" aria-label="Toggle Menu">Menu</summary>
+                    <nav class="mobile-nav__menu" aria-label="Mobile Navigation">
+                        <a href="#projects">Projects</a>
+                        <a href="#overview">Catalog</a>
+                        <a href="#bio">Bio</a>
+                        <a href="#links">Merch &amp; Links</a>
+                    </nav>
+                </details>
+
+                <div class="vibe-switcher" role="group" aria-label="Vibe Mode Switcher">
+                    <button type="button" class="vibe-btn" data-vibe="golden" aria-pressed="true" title="Golden Hour">
+                        <span aria-hidden="true">&#9728;&#65039;</span>
+                        <span class="vibe-btn__label">Golden</span>
+                    </button>
+                    <button type="button" class="vibe-btn" data-vibe="sunset" aria-pressed="false" title="Sunset">
+                        <span aria-hidden="true">&#127749;</span>
+                        <span class="vibe-btn__label">Sunset</span>
+                    </button>
+                    <button type="button" class="vibe-btn" data-vibe="night" aria-pressed="false" title="Late Night Lo-Fi">
+                        <span aria-hidden="true">&#127769;</span>
+                        <span class="vibe-btn__label">Night</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -99,44 +112,64 @@
 
                 <!-- Album Sleeve + Spinning Vinyl Visual -->
                 <div class="hero__visual">
-                    <div class="turntable-stage">
-                        <div class="turntable-stage__halo" aria-hidden="true"></div>
+                    <div class="turntable-wrap">
+                        <div class="turntable-stage">
+                            <div class="turntable-stage__halo" aria-hidden="true"></div>
 
-                        <div class="hero-sleeve">
-                            <img
-                                id="hero-cover-img"
-                                class="hero-sleeve__img"
-                                src="assets/images/covers/summer-zilla-1.jpg"
-                                srcset="assets/images/covers/summer-zilla-1-480.jpg 480w, assets/images/covers/summer-zilla-1.jpg 900w"
-                                sizes="(max-width: 639px) 216px, 244px"
-                                alt="Summer Zilla album cover showing a basketball hoop silhouetted by palm trees against a golden-hour sunset sky"
-                                width="900"
-                                height="900"
-                                fetchpriority="high"
-                                decoding="async">
-                            <span id="hero-cover-tag" class="hero-sleeve__tag">01 &bull; Summer Zilla I</span>
-                        </div>
+                            <button
+                                type="button"
+                                id="hero-sleeve-btn"
+                                class="hero-sleeve"
+                                data-action="open-lightbox"
+                                data-project="sz1"
+                                aria-label="Inspect Summer Zilla I cover artwork">
+                                <img
+                                    id="hero-cover-img"
+                                    class="hero-sleeve__img"
+                                    src="assets/images/covers/summer-zilla-1.jpg"
+                                    srcset="assets/images/covers/summer-zilla-1-480.jpg 480w, assets/images/covers/summer-zilla-1.jpg 900w"
+                                    sizes="(max-width: 639px) 216px, 244px"
+                                    alt="Summer Zilla album cover showing a basketball hoop silhouetted by palm trees against a golden-hour sunset sky"
+                                    width="900"
+                                    height="900"
+                                    fetchpriority="high"
+                                    decoding="async">
+                                <span id="hero-cover-tag" class="hero-sleeve__tag">01 &bull; Summer Zilla I</span>
+                            </button>
 
-                        <div id="hero-vinyl" class="vinyl-disc vinyl-spin" aria-hidden="true">
-                            <div class="vinyl-groove vinyl-groove--1"></div>
-                            <div class="vinyl-groove vinyl-groove--2"></div>
-                            <div class="vinyl-groove vinyl-groove--3"></div>
-                            <div class="vinyl-groove vinyl-groove--4"></div>
-                            <div class="vinyl-label">
-                                <span class="vinyl-label__text">Str8Buttah</span>
-                                <span class="vinyl-label__text">Summer</span>
-                                <span class="vinyl-label__spindle"></span>
+                            <div id="hero-vinyl" class="vinyl-disc vinyl-spin" aria-hidden="true">
+                                <div class="vinyl-groove vinyl-groove--1"></div>
+                                <div class="vinyl-groove vinyl-groove--2"></div>
+                                <div class="vinyl-groove vinyl-groove--3"></div>
+                                <div class="vinyl-groove vinyl-groove--4"></div>
+                                <div class="vinyl-label">
+                                    <span class="vinyl-label__text">Str8Buttah</span>
+                                    <span class="vinyl-label__text">Summer</span>
+                                    <span class="vinyl-label__spindle"></span>
+                                </div>
                             </div>
                         </div>
 
-                        <button
-                            type="button"
-                            id="spin-toggle-btn"
-                            class="spin-toggle-btn"
-                            data-action="toggle-vinyl"
-                            aria-pressed="false">
-                            &#9208; Pause Spin
-                        </button>
+                        <div class="turntable-controls">
+                            <div id="hero-sleeve-pips" class="sleeve-pips" role="group" aria-label="Quick cover preview"></div>
+                            <button
+                                type="button"
+                                id="spin-toggle-btn"
+                                class="turntable-pill"
+                                data-action="toggle-vinyl"
+                                aria-pressed="false">
+                                &#9208; Pause Spin
+                            </button>
+                            <button
+                                type="button"
+                                id="crackle-toggle-btn"
+                                class="turntable-pill"
+                                data-action="toggle-crackle"
+                                aria-pressed="false"
+                                title="Synthesized analog vinyl warmth (0 KB audio)">
+                                &#128266; Crackle
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -162,10 +195,15 @@
 
         <!-- CHRONOLOGICAL OVERVIEW CARDS -->
         <section id="overview" class="container section section--flush">
-            <div class="overview-head">
-                <p class="eyebrow eyebrow--sunset">Series Timeline</p>
-                <h2 class="section-title">The Complete Trilogy</h2>
-                <p class="overview-head__sub">Chronological snapshots&mdash;select any release to load it in the interactive player above.</p>
+            <div class="overview-head overview-head--row">
+                <div>
+                    <p class="eyebrow eyebrow--sunset">Series Timeline</p>
+                    <h2 class="section-title">The Complete Trilogy</h2>
+                    <p class="overview-head__sub">Chronological snapshots&mdash;select any release to load it in the interactive player above.</p>
+                </div>
+                <button type="button" class="btn btn--secondary" data-action="crate-dig">
+                    &#127922; Crate Dig (Random Beat)
+                </button>
             </div>
 
             <div id="overview-cards" class="trilogy-grid">
@@ -202,6 +240,28 @@
                     <div id="bio-tags" class="tag-list">
                         <!-- Populated via src/js/render.js -->
                     </div>
+
+                    <details class="epk-drawer">
+                        <summary class="epk-drawer__summary">EPK &amp; Series Quick Facts</summary>
+                        <dl class="epk-drawer__grid">
+                            <div>
+                                <dt>Series Span</dt>
+                                <dd>2018 &ndash; Present (3 Releases, 24 Tracks)</dd>
+                            </div>
+                            <div>
+                                <dt>Imprint</dt>
+                                <dd>Str8Buttah Productions</dd>
+                            </div>
+                            <div>
+                                <dt>Sonic Palette</dt>
+                                <dd>90s Boom-Bap, Crate-Digging Soul, Lo-Fi Tapes</dd>
+                            </div>
+                            <div>
+                                <dt>Featured Narration</dt>
+                                <dd>Yemoja (on Summer Zilla II)</dd>
+                            </div>
+                        </dl>
+                    </details>
                 </div>
             </div>
         </section>
@@ -263,10 +323,16 @@
                         <h3 class="link-card__title">Booking &amp; Licensing</h3>
                         <p class="link-card__desc">Beats, sync licensing, DJ bookings &amp; press inquiries.</p>
                     </div>
-                    <button type="button" class="link-card__action" data-action="copy-email" title="Copy str8buttahproductions@gmail.com">
-                        <span>Copy Email</span>
-                        <span aria-hidden="true">&#128203;</span>
-                    </button>
+                    <div class="booking-actions">
+                        <button type="button" class="link-card__action" data-action="copy-email" title="Copy str8buttahproductions@gmail.com">
+                            <span>Copy Email</span>
+                            <span aria-hidden="true">&#128203;</span>
+                        </button>
+                        <a href="mailto:str8buttahproductions@gmail.com?subject=Teck-Zilla%20Booking%20%2F%20Licensing" class="link-card__action link-card__action--alt">
+                            <span>Send Email</span>
+                            <span aria-hidden="true">&#8599;</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -276,9 +342,54 @@
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <p>&copy; <span id="year"></span> Teck-Zilla / Str8Buttah Productions. All rights reserved.</p>
-            <p class="site-footer__tagline">The Summer Series &bull; Built for Lo-Fi Listening</p>
+            <div class="site-footer__right">
+                <p class="site-footer__tagline">The Summer Series &bull; Built for Lo-Fi Listening</p>
+                <button type="button" class="footer-shortcut-btn" data-action="open-shortcuts">
+                    Shortcuts (?)
+                </button>
+            </div>
         </div>
     </footer>
+
+    <!-- COVER ART LIGHTBOX DIALOG -->
+    <dialog id="cover-lightbox" class="modal-dialog" aria-labelledby="lightbox-title">
+        <div class="modal-dialog__card">
+            <div class="modal-dialog__head">
+                <div>
+                    <h3 id="lightbox-title" class="modal-dialog__title">Summer Zilla I</h3>
+                    <p id="lightbox-meta" class="modal-dialog__meta">Str8Buttah Productions</p>
+                </div>
+                <button type="button" class="modal-dialog__close" data-action="close-dialog" aria-label="Close artwork modal">&times;</button>
+            </div>
+            <div class="modal-dialog__media">
+                <img id="lightbox-img" src="assets/images/covers/summer-zilla-1.jpg" alt="" width="900" height="900">
+            </div>
+            <div class="modal-dialog__foot">
+                <a id="lightbox-bandcamp" href="https://str8buttah.bandcamp.com/album/summer-zilla" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                    Listen on Bandcamp &#8599;
+                </a>
+                <button type="button" class="btn btn--ghost" data-action="close-dialog">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- KEYBOARD SHORTCUTS DIALOG -->
+    <dialog id="shortcuts-dialog" class="modal-dialog" aria-labelledby="shortcuts-title">
+        <div class="modal-dialog__card modal-dialog__card--compact">
+            <div class="modal-dialog__head">
+                <h3 id="shortcuts-title" class="modal-dialog__title">Keyboard Shortcuts</h3>
+                <button type="button" class="modal-dialog__close" data-action="close-dialog" aria-label="Close shortcuts">&times;</button>
+            </div>
+            <ul class="shortcut-list">
+                <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Switch between releases</span></li>
+                <li><kbd>V</kbd><span>Cycle Vibe Mode (Golden / Sunset / Night)</span></li>
+                <li><kbd>R</kbd><span>Pause or resume vinyl spin</span></li>
+                <li><kbd>C</kbd><span>Toggle synthesized vinyl crackle</span></li>
+                <li><kbd>D</kbd><span>Crate Dig (random beat picker)</span></li>
+                <li><kbd>?</kbd><span>Open or close this guide</span></li>
+            </ul>
+        </div>
+    </dialog>
 
     <!-- FLOATING NOW-SELECTED BADGE -->
     <div id="floating-badge" class="floating-badge-wrap">
