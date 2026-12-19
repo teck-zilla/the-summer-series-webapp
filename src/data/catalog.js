@@ -85,7 +85,7 @@
                 coverWidth: 900,
                 coverHeight: 900,
                 coverAlt: 'Summer Zilla II album cover featuring a mint vintage camper van parked under coastal palm trees by a blue ocean sky',
-                releaseDate: '2024',
+                releaseDate: 'July 31, 2024',
                 credits: 'Produced by Teck-Zilla • Narration by Yemoja',
                 moods: ['90s Boom-Bap', 'Coastal Soul', 'Spoken Interludes'],
                 bandcampUrl: 'https://str8buttah.bandcamp.com/album/summer-zilla-ii',
@@ -235,6 +235,140 @@
                 { label: 'YouTube', url: 'https://www.youtube.com/@teckzilla108', live: true }
             ]
         },
-        bioTags: ['90s Boom-Bap', 'Lo-Fi Beat Tapes', 'Crate Digging', 'Str8Buttah']
+        bioTags: ['90s Boom-Bap', 'Lo-Fi Beat Tapes', 'Crate Digging', 'Str8Buttah'],
+        portraits: [
+            {
+                id: '2025',
+                label: '2025 Shades',
+                vibe: 'golden',
+                src: 'assets/images/portraits/teck-2025.png',
+                alt: 'Illustrated portrait of Teck-Zilla wearing a knit beanie and gold-rimmed shades'
+            },
+            {
+                id: 'shoryuken',
+                label: 'Shoryuken',
+                vibe: 'sunset',
+                src: 'assets/images/portraits/teck-shoryuken.png',
+                alt: 'Illustrated portrait of Teck-Zilla wearing a black Shoryuken cap'
+            },
+            {
+                id: 'waap',
+                label: 'Pop-Art',
+                vibe: 'night',
+                src: 'assets/images/portraits/teck-waap.png',
+                alt: 'Geometric pop-art portrait of Teck-Zilla'
+            },
+            {
+                id: 'snapback',
+                label: 'Snapback',
+                vibe: null,
+                src: 'assets/images/portraits/teck-classic.png',
+                alt: 'Illustrated portrait of Teck-Zilla in a backwards black snapback'
+            }
+        ],
+        team: [
+            {
+                id: 'teck-zilla',
+                name: 'Teck-Zilla',
+                role: 'Music Producer / Project Manager',
+                project: 'Summer Zilla Series',
+                src: 'assets/images/team/teck-zilla.jpg',
+                alt: 'Meet the Team card introducing Teck-Zilla as Music Producer and Project Manager'
+            },
+            {
+                id: 'yemoja',
+                name: 'Yemoja',
+                role: 'Voice of Summer Zilla II',
+                project: 'Summer Zilla II',
+                src: 'assets/images/team/yemoja.jpg',
+                alt: 'Meet the Team card introducing Yemoja as Voice of Summer Zilla II'
+            },
+            {
+                id: 'xyz',
+                name: 'XYZ',
+                role: 'Visual Director / Graphic Designer',
+                project: 'Summer Zilla II',
+                src: 'assets/images/team/xyz.jpg',
+                alt: 'Meet the Team card introducing XYZ as Visual Director and Graphic Designer'
+            },
+            {
+                id: 'ash',
+                name: 'Ash',
+                role: 'Conceptual Photography',
+                project: 'Summer Zilla II',
+                src: 'assets/images/team/ash.jpg',
+                alt: 'Meet the Team card introducing Ash for Conceptual Photography'
+            },
+            {
+                id: 'keisha',
+                name: 'Keisha',
+                role: 'Content Analyst / Communication Specialist',
+                project: 'Summer Zilla II',
+                src: 'assets/images/team/keisha.jpg',
+                alt: 'Meet the Team card introducing Keisha as Content Analyst and Communication Specialist'
+            }
+        ],
+        gems: [
+            {
+                category: 'Summer Quote',
+                text: '"I\'m sorry for the things I said when it was winter."',
+                attribution: 'Unknown'
+            },
+            {
+                category: 'Summer Quote',
+                text: '"A man says a lot of things in summer he doesn\'t mean in winter."',
+                attribution: 'Patricia Briggs'
+            },
+            {
+                category: 'Summer Quote',
+                text: '"A life without love is like a year without summer."',
+                attribution: 'Unknown'
+            },
+            {
+                category: 'Summer Quote',
+                text: '"Summertime is always the best of what might be."',
+                attribution: 'Charles Bowden'
+            },
+            {
+                category: 'Summer Quote',
+                text: '"I could never in a hundred summers get tired of this."',
+                attribution: 'Susan Branch'
+            },
+            {
+                category: 'Daily Battle #1 — Laziness',
+                text: 'Time put to no useful purpose, not even relaxation. Stay purpose driven even during cloudy days or in the face of disappointment.',
+                attribution: 'Teck-Zilla Studio Notes'
+            },
+            {
+                category: 'Daily Battle #2 — Procrastination',
+                text: 'Putting off things that should be done now. Handle your business now, don\'t let your business handle you later.',
+                attribution: 'Teck-Zilla Studio Notes'
+            },
+            {
+                category: 'Daily Battle #3 — Distraction',
+                text: 'Time frittered away on the details of side issues. Focus on the bigger picture—solve the most important issue and leave side quests for later.',
+                attribution: 'Teck-Zilla Studio Notes'
+            },
+            {
+                category: 'Daily Battle #4 — Impatience',
+                text: 'Lack of preparation, thoroughness, or perseverance. Proper Preparation Prevents Poor Performance.',
+                attribution: 'Teck-Zilla Studio Notes'
+            }
+        ],
+        cardBack: 'assets/images/cards/card-back.jpg',
+        personaCards: [
+            { id: 'sage', title: 'The Sage', number: '01', tapeId: 'sz1', note: 'Golden-era patience and deep crate wisdom.', src: 'assets/images/cards/01-sage.jpg' },
+            { id: 'ranger', title: 'The Ranger', number: '02', tapeId: 'pst89', note: 'Laid-back wandering through vintage stacks.', src: 'assets/images/cards/02-ranger.jpg' },
+            { id: 'fighter', title: 'The Fighter', number: '03', tapeId: 'souledOff', note: 'Hard beat breaks built to conquer daily battles.', src: 'assets/images/cards/03-fighter.jpg' },
+            { id: 'scholar', title: 'The Scholar', number: '04', tapeId: 'sz2', note: 'Student of 90s boom-bap craft and texture.', src: 'assets/images/cards/04-scholar.jpg' },
+            { id: 'chameleon', title: 'The Chameleon', number: '05', tapeId: 'soulButtah', note: 'Seamless beat-switches across soul and trap.', src: 'assets/images/cards/05-chameleon.jpg' },
+            { id: 'druid', title: 'The Druid', number: '06', tapeId: 'sz1', note: 'Sun-drenched organic warmth and mellow grooves.', src: 'assets/images/cards/06-druid.jpg' },
+            { id: 'technopath', title: 'The Technopath', number: '07', tapeId: 'jetSoul', note: 'Precision drum programming at 30,000 feet.', src: 'assets/images/cards/07-technopath.jpg' },
+            { id: 'warrior', title: 'The Warrior', number: '08', tapeId: 'souledOff', note: 'Resilient soul cuts forged from heartbreak and grit.', src: 'assets/images/cards/08-warrior.jpg' },
+            { id: 'operative', title: 'The Operative', number: '09', tapeId: 'jetSoul', note: 'Late-night transit from Lagos to London to Montreal.', src: 'assets/images/cards/09-operative.jpg' },
+            { id: 'sonic', title: 'The Sonic Wielder', number: '10', tapeId: 'sz2', note: 'Sculpting coastal atmospheres and soulful rhythms.', src: 'assets/images/cards/10-sonic-wielder.jpg' },
+            { id: 'collector', title: 'The Collector', number: '11', tapeId: 'pst89', note: 'Dusty vinyl reels, cassette hiss, and rare loops.', src: 'assets/images/cards/11-collector.jpg' },
+            { id: 'variant', title: 'The Variant', number: '12', tapeId: 'soulButtah', note: 'Experimental arrangements with buttery pocket.', src: 'assets/images/cards/12-variant.jpg' }
+        ]
     };
 })(window);

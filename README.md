@@ -33,6 +33,8 @@ Built for warm crate-digging aesthetics and instant static loading, the site pai
   - Caches mounted Bandcamp `<iframe>` elements per project so switching tabs does not interrupt playback.
 - **Hero Sleeve + Spinning Vinyl Stage:** Syncs the hero album sleeve, `01 / 02 / 03` quick-flip pips, and floating "Selected Tape" badge with the currently selected release, plus **Pause / Resume Spin**, a synthesized Web Audio **Vinyl Crackle** toggle (0 KB audio), and click-to-zoom cover lightbox (`<dialog>`).
 - **Crate Digging & Favorites:** Pin favorite tracks across both trilogies (persisted in `localStorage` with one-click **Copy Picks**), or hit **Crate Dig** (`D`) to jump to a random track across all 48 beats.
+- **Teck-Zilla Persona Deck & Match The Cards:** Draw a random persona from the 12-card deck (`01_The Sage`–`12_The Variant`) with paired tape links, or play the **Match The Cards** memory mini-game (`<dialog>`) with best-score persistence in `localStorage`.
+- **Artist Portraits, Summer Gems & Meet the Team:** Era portrait switcher synced to Vibe modes (`2025 Shades`, `Shoryuken`, `Pop-Art`, `Snapback`), a **Summer Gems & Studio Notes** carousel, and clickable **Meet the Team** credits for *Summer Zilla II*.
 - **Chronological Trilogy Grid & EPK Drawer:** Overview cards with cover artwork that jump directly to any release, paired with a zero-JS `<details>` **EPK & Series Quick Facts** drawer and direct `mailto:` + clipboard booking actions.
 - **Deep-Link & Share Support:** Supports `?tape=` / `#id` deep-links, View Transitions on tab switches, and native OS share (`navigator.share`) with clipboard fallback.
 - **Accessibility & Shortcuts:** Keyboard `ArrowLeft` / `ArrowRight` navigation on project tabs, single-key shortcuts (`1`–`3`, `V`, `R`, `C`, `D`, `?`), `IntersectionObserver` scroll-spy & badge auto-hide, and `prefers-reduced-motion` support.
@@ -59,29 +61,21 @@ the-summer-series-webapp/
 ├── README.md                                 # Project documentation
 ├── assets/
 │   └── images/
-│       └── covers/
-│           ├── summer-zilla-1.jpg            # Summer Zilla I cover art (900×900)
-│           ├── summer-zilla-1-480.jpg        # Summer Zilla I thumbnail (480×480)
-│           ├── pre-summer-tape-89.jpg        # Pre Summer Tape '89 cover art (900×900)
-│           ├── pre-summer-tape-89-480.jpg    # Pre Summer Tape '89 thumbnail (480×480)
-│           ├── summer-zilla-2.jpg            # Summer Zilla II cover art (900×900)
-│           ├── summer-zilla-2-480.jpg        # Summer Zilla II thumbnail (480×480)
-│           ├── souled-off.jpg                # Souled Off cover art (900×900)
-│           ├── souled-off-480.jpg            # Souled Off thumbnail (480×480)
-│           ├── jet-soul-musique.jpg          # Jet Soul Musique cover art (900×900)
-│           ├── jet-soul-musique-480.jpg      # Jet Soul Musique thumbnail (480×480)
-│           ├── soul-buttah.jpg               # Soul Buttah cover art (900×900)
-│           └── soul-buttah-480.jpg           # Soul Buttah thumbnail (480×480)
+│       ├── cards/                            # Optimized 360×600 persona cards & card-back.jpg
+│       ├── covers/                           # 900×900 & 480×480 covers for both trilogies
+│       ├── portraits/                        # Optimized transparent Teck-Zilla era cutouts
+│       └── team/                             # Optimized 480×480 Summer Zilla II team cards
 └── src/
     ├── styles/
     │   ├── tokens.css                        # Theme palettes (golden, sunset, night), fonts & CSS reset
     │   └── main.css                          # Layout, components, animations & reduced-motion rules
     ├── data/
-    │   └── catalog.js                        # Single source of truth: releases, tracks, covers & links
+    │   └── catalog.js                        # Single source of truth: releases, cards, team & gems
     └── js/
-        ├── state.js                          # Store for active tape, vibe, favorites & player state
+        ├── state.js                          # Store for active tape, vibe, portraits, gems & favorites
         ├── audio.js                          # Lazy Web Audio API synthesized vinyl crackle (0 KB)
-        ├── render.js                         # View renderers, lightbox, hero/badge & iframe cache
+        ├── cards.js                          # Persona deck draw & Match The Cards memory mini-game
+        ├── render.js                         # View renderers, lightbox, team strip & iframe cache
         └── app.js                            # Delegated events, shortcuts, scroll-spy & cover tilt
 ```
 

@@ -4,3 +4,12 @@ desktop.ini
 *.log
 .vscode/
 node_modules/
+
+# Large video masters & unoptimized source asset folders
+assets/videos/
+assets/images/Teck card/
+assets/images/Teck headhsots/
+assets/images/Meet the Team 30 June/
+assets/images/summer quotes/
+assets/images/Motivational Tips/
+Updates_notes_summerzilla.txt

@@ -28,6 +28,7 @@
     <script defer src="src/data/catalog.js"></script>
     <script defer src="src/js/state.js"></script>
     <script defer src="src/js/audio.js"></script>
+    <script defer src="src/js/cards.js"></script>
     <script defer src="src/js/render.js"></script>
     <script defer src="src/js/app.js"></script>
 </head>
@@ -236,19 +237,42 @@
             </div>
         </section>
 
+        <!-- TECK-ZILLA PERSONA DECK & MATCH THE CARDS -->
+        <section id="cards-lab" class="container section">
+            <div class="overview-head">
+                <p class="eyebrow eyebrow--sunset">Interactive Deck</p>
+                <h2 class="section-title">Teck-Zilla Persona Cards</h2>
+                <p class="overview-head__sub">Draw a random Summer Series archetype or play Match The Cards while listening.</p>
+            </div>
+
+            <div id="persona-stage" class="persona-stage cassette-shadow">
+                <!-- Populated via src/js/cards.js -->
+            </div>
+        </section>
+
         <!-- ABOUT TECK-ZILLA & STR8BUTTAH PRODUCTIONS -->
         <section id="bio" class="container section">
             <div class="bio-card">
-                <div class="bio-badge-frame">
-                    <div class="bio-badge-inner">
-                        <span class="bio-badge__role">Producer &bull; DJ &bull; Writer</span>
-                        <h3 class="bio-badge__name">Teck-Zilla</h3>
-                        <div class="bio-badge__rule" aria-hidden="true"></div>
-                        <p class="bio-badge__collective">Str8Buttah Productions</p>
-                        <p class="bio-badge__note">
-                            Soulful boom-bap, Afro-inspired beat tapes, and timeless crate-digging energy.
-                        </p>
+                <div class="bio-portrait-col">
+                    <div class="bio-badge-frame bio-badge-frame--portrait">
+                        <div class="bio-badge-inner bio-badge-inner--portrait">
+                            <img
+                                id="bio-portrait-img"
+                                class="bio-portrait-img"
+                                src="assets/images/portraits/teck-2025.png"
+                                alt="Illustrated portrait of Teck-Zilla wearing a knit beanie and gold-rimmed shades"
+                                width="400"
+                                height="480"
+                                loading="lazy"
+                                decoding="async">
+                            <div class="bio-portrait-caption">
+                                <span class="bio-badge__role">Producer &bull; DJ &bull; Writer</span>
+                                <h3 class="bio-badge__name">Teck-Zilla</h3>
+                                <p class="bio-badge__collective">Str8Buttah Productions</p>
+                            </div>
+                        </div>
                     </div>
+                    <div id="bio-portrait-switcher" class="portrait-switcher" role="group" aria-label="Teck-Zilla Portrait Era Switcher"></div>
                 </div>
 
                 <div class="bio-copy">
@@ -291,6 +315,34 @@
                             </div>
                         </dl>
                     </details>
+                </div>
+            </div>
+
+            <!-- SUMMER GEMS & STUDIO NOTES CAROUSEL -->
+            <div class="gems-card cassette-shadow">
+                <div class="gems-card__head">
+                    <span id="gem-category" class="meta-pill meta-pill--accent">Summer Quote</span>
+                    <span id="gem-counter" class="gems-card__counter">1 / 9</span>
+                </div>
+                <blockquote id="gem-text" class="gems-card__quote"></blockquote>
+                <div class="gems-card__foot">
+                    <cite id="gem-attribution" class="gems-card__cite"></cite>
+                    <div class="gems-card__controls">
+                        <button type="button" class="showcase-nav__btn" data-action="prev-gem">&#8592; Prev</button>
+                        <button type="button" class="showcase-nav__btn" data-action="next-gem">Next &#8594;</button>
+                        <button type="button" class="showcase-nav__btn" data-action="shuffle-gem">Shuffle</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MEET THE TEAM / SUMMER ZILLA II CREDITS -->
+            <div class="team-block">
+                <div class="team-block__head">
+                    <p class="eyebrow eyebrow--teal">Behind the Release</p>
+                    <h3 class="team-block__title">Meet the Team &bull; Summer Zilla II</h3>
+                </div>
+                <div id="team-strip" class="team-strip">
+                    <!-- Populated via src/js/render.js -->
                 </div>
             </div>
         </section>
@@ -397,6 +449,25 @@
                 <a id="lightbox-bandcamp" href="https://str8buttah.bandcamp.com/album/summer-zilla" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
                     Listen on Bandcamp &#8599;
                 </a>
+                <button type="button" class="btn btn--ghost" data-action="close-dialog">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- MATCH THE CARDS MINI-GAME DIALOG -->
+    <dialog id="match-game-dialog" class="modal-dialog modal-dialog--wide" aria-labelledby="match-game-title">
+        <div class="modal-dialog__card">
+            <div class="modal-dialog__head">
+                <div>
+                    <h3 id="match-game-title" class="modal-dialog__title">Match The Cards</h3>
+                    <p id="match-stats" class="modal-dialog__meta">Moves: 0 &bull; Pairs: 0/6</p>
+                </div>
+                <button type="button" class="modal-dialog__close" data-action="close-dialog" aria-label="Close Match The Cards">&times;</button>
+            </div>
+            <div id="match-win-banner" class="match-win-banner" hidden></div>
+            <div id="match-grid" class="match-grid"></div>
+            <div class="modal-dialog__foot">
+                <button type="button" class="btn btn--primary" data-action="open-match-game">New Shuffle</button>
                 <button type="button" class="btn btn--ghost" data-action="close-dialog">Close</button>
             </div>
         </div>

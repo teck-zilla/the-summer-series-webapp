@@ -62,18 +62,27 @@
         return `${projectId}:${trackIdx}`;
     }
 
+    function resolvePortraitForVibe(catalog, vibe) {
+        const match = (catalog.portraits || []).find((p) => p.vibe === vibe);
+        return match ? match.id : (catalog.portraits && catalog.portraits[0] ? catalog.portraits[0].id : '2025');
+    }
+
     ns.createStore = function createStore(catalog) {
         const validVibes = Object.keys(catalog.vibeThemeBg);
+        const initialVibe = resolveInitialVibe(validVibes);
 
         const state = {
             currentProjectId: resolveInitialProjectId(catalog.projects, catalog.defaultProjectId),
-            vibe: resolveInitialVibe(validVibes),
+            vibe: initialVibe,
             vinylPaused: false,
             crackleOn: false,
             loadedPlayers: {},
             embedTracklist: {},
             favorites: loadSavedFavorites(),
-            highlightedTrack: null
+            highlightedTrack: null,
+            portraitId: resolvePortraitForVibe(catalog, initialVibe),
+            portraitPinned: false,
+            gemIdx: 0
         };
 
         return {
@@ -118,8 +127,34 @@
             setVibe(mode) {
                 if (!validVibes.includes(mode)) return false;
                 state.vibe = mode;
+                if (!state.portraitPinned) {
+                    state.portraitId = resolvePortraitForVibe(catalog, mode);
+                }
                 safeStorageSet(STORAGE_VIBE_KEY, mode);
                 return true;
+            },
+            setPortrait(id) {
+                const exists = (catalog.portraits || []).some((p) => p.id === id);
+                if (!exists) return false;
+                state.portraitId = id;
+                state.portraitPinned = true;
+                return true;
+            },
+            stepGem(delta) {
+                const len = (catalog.gems || []).length;
+                if (!len) return 0;
+                state.gemIdx = (state.gemIdx + delta + len) % len;
+                return state.gemIdx;
+            },
+            shuffleGem() {
+                const len = (catalog.gems || []).length;
+                if (len <= 1) return 0;
+                let next = state.gemIdx;
+                while (next === state.gemIdx) {
+                    next = Math.floor(Math.random() * len);
+                }
+                state.gemIdx = next;
+                return state.gemIdx;
             },
             cycleVibe() {
                 const idx = validVibes.indexOf(state.vibe);

@@ -262,7 +262,11 @@
         ns.renderOverviewCards(catalog);
         ns.renderSoulTrilogyCards(catalog);
         ns.renderBioTags(catalog);
+        ns.renderBioPortrait(catalog, store.getState());
+        ns.renderTeamCredits(catalog);
+        ns.renderGemsCarousel(catalog, store.getState());
         ns.renderLinkChips(catalog);
+        if (ns.cards) ns.cards.init(catalog);
         initFloatingBadgeObserver();
         initNavScrollSpy();
         initCoverTilt();
@@ -350,6 +354,7 @@
                 if (store.setVibe(vibeMode)) {
                     ns.applyVibe(vibeMode);
                     ns.renderShowcase(catalog, store.getState(), store);
+                    ns.renderBioPortrait(catalog, store.getState());
                 }
                 return;
             }
@@ -439,6 +444,48 @@
                 case 'open-lightbox':
                     ns.openCoverLightbox(catalog.projects[projectId || store.getState().currentProjectId]);
                     break;
+                case 'open-team-lightbox': {
+                    const memberId = target.getAttribute('data-member');
+                    const member = (catalog.team || []).find((m) => m.id === memberId);
+                    ns.openTeamLightbox(member);
+                    break;
+                }
+                case 'select-portrait': {
+                    const portraitId = target.getAttribute('data-portrait');
+                    if (store.setPortrait(portraitId)) {
+                        ns.renderBioPortrait(catalog, store.getState());
+                    }
+                    break;
+                }
+                case 'prev-gem':
+                    store.stepGem(-1);
+                    ns.renderGemsCarousel(catalog, store.getState());
+                    break;
+                case 'next-gem':
+                    store.stepGem(1);
+                    ns.renderGemsCarousel(catalog, store.getState());
+                    break;
+                case 'shuffle-gem':
+                    store.shuffleGem();
+                    ns.renderGemsCarousel(catalog, store.getState());
+                    break;
+                case 'draw-persona':
+                    if (ns.cards) {
+                        const card = ns.cards.drawPersona(catalog);
+                        if (card) showToast(`Drew ${card.title} (${card.number}/12)`);
+                    }
+                    break;
+                case 'open-match-game':
+                    if (ns.cards) ns.cards.startMatchGame(catalog);
+                    break;
+                case 'flip-match-card':
+                    if (ns.cards) {
+                        const idx = Number(target.getAttribute('data-index'));
+                        ns.cards.flipCard(idx, catalog, (moves, isNewBest) => {
+                            showToast(isNewBest ? `New Best! Matched all pairs in ${moves} moves.` : `Matched all pairs in ${moves} moves!`);
+                        });
+                    }
+                    break;
                 case 'open-shortcuts':
                     toggleShortcutsDialog();
                     break;
@@ -520,6 +567,7 @@
                     const nextVibe = store.cycleVibe();
                     ns.applyVibe(nextVibe);
                     ns.renderShowcase(catalog, store.getState(), store);
+                    ns.renderBioPortrait(catalog, store.getState());
                     showToast(`Vibe: ${nextVibe}`);
                     break;
                 }

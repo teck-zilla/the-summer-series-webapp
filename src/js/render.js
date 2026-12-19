@@ -451,6 +451,79 @@
             .join('');
     };
 
+    ns.renderBioPortrait = function renderBioPortrait(catalog, state) {
+        const portraits = catalog.portraits || [];
+        const active = portraits.find((p) => p.id === state.portraitId) || portraits[0];
+        if (!active) return;
+
+        const img = document.getElementById('bio-portrait-img');
+        if (img) {
+            img.src = active.src;
+            img.alt = active.alt;
+        }
+
+        const switcher = document.getElementById('bio-portrait-switcher');
+        if (switcher) {
+            switcher.innerHTML = portraits
+                .map((p) => `
+                    <button
+                        type="button"
+                        class="portrait-chip"
+                        data-action="select-portrait"
+                        data-portrait="${p.id}"
+                        aria-pressed="${p.id === active.id ? 'true' : 'false'}">
+                        ${p.label}
+                    </button>
+                `)
+                .join('');
+        }
+    };
+
+    ns.renderTeamCredits = function renderTeamCredits(catalog) {
+        const container = document.getElementById('team-strip');
+        if (!container) return;
+
+        container.innerHTML = (catalog.team || [])
+            .map((member) => `
+                <button
+                    type="button"
+                    class="team-card cassette-shadow"
+                    data-action="open-team-lightbox"
+                    data-member="${member.id}">
+                    <div class="team-card__thumb">
+                        <img
+                            src="${member.src}"
+                            alt="${member.alt}"
+                            width="480"
+                            height="480"
+                            loading="lazy"
+                            decoding="async">
+                    </div>
+                    <div class="team-card__info">
+                        <span class="team-card__name">${member.name}</span>
+                        <span class="team-card__role">${member.role}</span>
+                    </div>
+                </button>
+            `)
+            .join('');
+    };
+
+    ns.renderGemsCarousel = function renderGemsCarousel(catalog, state) {
+        const gems = catalog.gems || [];
+        if (!gems.length) return;
+        const gem = gems[state.gemIdx] || gems[0];
+
+        const catEl = document.getElementById('gem-category');
+        const textEl = document.getElementById('gem-text');
+        const attrEl = document.getElementById('gem-attribution');
+        const countEl = document.getElementById('gem-counter');
+
+        if (catEl) catEl.textContent = gem.category;
+        if (textEl) textEl.textContent = gem.text;
+        if (attrEl) attrEl.textContent = `— ${gem.attribution}`;
+        if (countEl) countEl.textContent = `${state.gemIdx + 1} / ${gems.length}`;
+    };
+
     ns.renderLinkChips = function renderLinkChips(catalog) {
         const renderChips = (items) =>
             items
@@ -473,9 +546,9 @@
         if (socialsEl) socialsEl.innerHTML = renderChips(catalog.links.socials);
     };
 
-    ns.openCoverLightbox = function openCoverLightbox(project) {
+    function showLightbox(opts) {
         const dialog = document.getElementById('cover-lightbox');
-        if (!dialog || !project) return;
+        if (!dialog) return;
 
         const img = document.getElementById('lightbox-img');
         const title = document.getElementById('lightbox-title');
@@ -483,18 +556,44 @@
         const link = document.getElementById('lightbox-bandcamp');
 
         if (img) {
-            img.src = project.cover;
-            img.alt = project.coverAlt;
+            img.src = opts.src;
+            img.alt = opts.alt || '';
         }
-        if (title) title.textContent = `${project.title} (${project.year})`;
-        if (meta) meta.textContent = project.credits || project.label;
-        if (link) link.href = project.bandcampUrl;
+        if (title) title.textContent = opts.title;
+        if (meta) meta.textContent = opts.meta;
+        if (link) {
+            link.hidden = Boolean(opts.hideLink);
+            if (opts.href) link.href = opts.href;
+        }
 
         if (typeof dialog.showModal === 'function') {
             if (!dialog.open) dialog.showModal();
         } else {
             dialog.setAttribute('open', '');
         }
+    }
+
+    ns.openCoverLightbox = function openCoverLightbox(project) {
+        if (!project) return;
+        showLightbox({
+            src: project.cover,
+            alt: project.coverAlt,
+            title: `${project.title} (${project.year})`,
+            meta: project.credits || project.label,
+            href: project.bandcampUrl,
+            hideLink: false
+        });
+    };
+
+    ns.openTeamLightbox = function openTeamLightbox(member) {
+        if (!member) return;
+        showLightbox({
+            src: member.src,
+            alt: member.alt,
+            title: member.name,
+            meta: `${member.role} • ${member.project}`,
+            hideLink: true
+        });
     };
 
     ns.applyVibe = function applyVibe(mode) {
