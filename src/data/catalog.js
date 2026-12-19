@@ -266,48 +266,62 @@
                 alt: 'Illustrated portrait of Teck-Zilla in a backwards black snapback'
             }
         ],
-        team: [
-            {
-                id: 'teck-zilla',
-                name: 'Teck-Zilla',
-                role: 'Music Producer / Project Manager',
-                project: 'Summer Zilla Series',
-                src: 'assets/images/team/teck-zilla.jpg',
-                alt: 'Meet the Team card introducing Teck-Zilla as Music Producer and Project Manager'
-            },
-            {
-                id: 'yemoja',
-                name: 'Yemoja',
-                role: 'Voice of Summer Zilla II',
-                project: 'Summer Zilla II',
-                src: 'assets/images/team/yemoja.jpg',
-                alt: 'Meet the Team card introducing Yemoja as Voice of Summer Zilla II'
-            },
-            {
-                id: 'xyz',
-                name: 'XYZ',
-                role: 'Visual Director / Graphic Designer',
-                project: 'Summer Zilla II',
-                src: 'assets/images/team/xyz.jpg',
-                alt: 'Meet the Team card introducing XYZ as Visual Director and Graphic Designer'
-            },
-            {
-                id: 'ash',
-                name: 'Ash',
-                role: 'Conceptual Photography',
-                project: 'Summer Zilla II',
-                src: 'assets/images/team/ash.jpg',
-                alt: 'Meet the Team card introducing Ash for Conceptual Photography'
-            },
-            {
-                id: 'keisha',
-                name: 'Keisha',
-                role: 'Content Analyst / Communication Specialist',
-                project: 'Summer Zilla II',
-                src: 'assets/images/team/keisha.jpg',
-                alt: 'Meet the Team card introducing Keisha as Content Analyst and Communication Specialist'
-            }
-        ],
+        magazine: {
+            title: 'Meet the Team • Summer Zilla II',
+            issue: 'Digital Zine • 8 Pages',
+            frontCover: 'assets/images/team/01-front-cover.jpg',
+            backCover: 'assets/images/team/06-back-cover.jpg',
+            pages: [
+                {
+                    id: 'front',
+                    label: 'Front Cover',
+                    src: 'assets/images/team/01-front-cover.jpg',
+                    alt: 'Summer Zilla II Flip Magazine Front Cover'
+                },
+                {
+                    id: 'editorial',
+                    label: 'Summer Zilla II Intro',
+                    src: 'assets/images/team/07-editorial.jpg',
+                    alt: 'Summer Zilla II project overview and liner notes'
+                },
+                {
+                    id: 'teck-zilla',
+                    label: 'Teck-Zilla',
+                    src: 'assets/images/team/teck-zilla.jpg',
+                    alt: 'Meet the Team: Teck-Zilla — Music Producer / Project Manager'
+                },
+                {
+                    id: 'yemoja',
+                    label: 'Yemoja',
+                    src: 'assets/images/team/yemoja.jpg',
+                    alt: 'Meet the Team: Yemoja — Voice of Summer Zilla 2'
+                },
+                {
+                    id: 'xyz',
+                    label: 'XYZ',
+                    src: 'assets/images/team/xyz.jpg',
+                    alt: 'Meet the Team: XYZ — Visual Director / Graphic Designer'
+                },
+                {
+                    id: 'ash',
+                    label: 'Ash',
+                    src: 'assets/images/team/ash.jpg',
+                    alt: 'Meet the Team: Ash — Conceptual Photography'
+                },
+                {
+                    id: 'keisha',
+                    label: 'Keisha',
+                    src: 'assets/images/team/keisha.jpg',
+                    alt: 'Meet the Team: Keisha — Content Analyst / Communication Specialist'
+                },
+                {
+                    id: 'back',
+                    label: 'Back Cover',
+                    src: 'assets/images/team/06-back-cover.jpg',
+                    alt: 'Summer Zilla II Flip Magazine Back Cover — Album Release July 31, 2024'
+                }
+            ]
+        },
         gems: [
             {
                 category: 'Summer Quote',

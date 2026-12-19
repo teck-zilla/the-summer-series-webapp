@@ -267,6 +267,7 @@
         ns.renderGemsCarousel(catalog, store.getState());
         ns.renderLinkChips(catalog);
         if (ns.cards) ns.cards.init(catalog);
+        if (ns.magazine) ns.magazine.init(catalog);
         initFloatingBadgeObserver();
         initNavScrollSpy();
         initCoverTilt();
@@ -444,12 +445,18 @@
                 case 'open-lightbox':
                     ns.openCoverLightbox(catalog.projects[projectId || store.getState().currentProjectId]);
                     break;
-                case 'open-team-lightbox': {
-                    const memberId = target.getAttribute('data-member');
-                    const member = (catalog.team || []).find((m) => m.id === memberId);
-                    ns.openTeamLightbox(member);
+                case 'open-magazine':
+                    if (ns.magazine) ns.magazine.open(catalog);
                     break;
-                }
+                case 'mag-prev':
+                    if (ns.magazine) ns.magazine.step(-1, catalog);
+                    break;
+                case 'mag-next':
+                    if (ns.magazine) ns.magazine.step(1, catalog);
+                    break;
+                case 'mag-step':
+                    if (ns.magazine) ns.magazine.goToStep(Number(target.getAttribute('data-step')), catalog);
+                    break;
                 case 'select-portrait': {
                     const portraitId = target.getAttribute('data-portrait');
                     if (store.setPortrait(portraitId)) {
@@ -545,6 +552,18 @@
             if (event.key === '?') {
                 event.preventDefault();
                 toggleShortcutsDialog();
+                return;
+            }
+
+            const magDialog = document.getElementById('magazine-dialog');
+            if (magDialog && magDialog.open) {
+                if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    if (ns.magazine) ns.magazine.step(1, catalog);
+                } else if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    if (ns.magazine) ns.magazine.step(-1, catalog);
+                }
                 return;
             }
 

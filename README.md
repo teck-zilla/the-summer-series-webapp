@@ -34,7 +34,7 @@ Built for warm crate-digging aesthetics and instant static loading, the site pai
 - **Hero Sleeve + Spinning Vinyl Stage:** Syncs the hero album sleeve, `01 / 02 / 03` quick-flip pips, and floating "Selected Tape" badge with the currently selected release, plus **Pause / Resume Spin**, a synthesized Web Audio **Vinyl Crackle** toggle (0 KB audio), and click-to-zoom cover lightbox (`<dialog>`).
 - **Crate Digging & Favorites:** Pin favorite tracks across both trilogies (persisted in `localStorage` with one-click **Copy Picks**), or hit **Crate Dig** (`D`) to jump to a random track across all 48 beats.
 - **Teck-Zilla Persona Deck & Match The Cards:** Draw a random persona from the 12-card deck (`01_The Sage`–`12_The Variant`) with paired tape links, or play the **Match The Cards** memory mini-game (`<dialog>`) with best-score persistence in `localStorage`.
-- **Artist Portraits, Summer Gems & Meet the Team:** Era portrait switcher synced to Vibe modes (`2025 Shades`, `Shoryuken`, `Pop-Art`, `Snapback`), a **Summer Gems & Studio Notes** carousel, and clickable **Meet the Team** credits for *Summer Zilla II*.
+- **Artist Portraits, Summer Gems & Flip Magazine:** Era portrait switcher synced to Vibe modes (`2025 Shades`, `Shoryuken`, `Pop-Art`, `Snapback`), a **Summer Gems & Studio Notes** carousel, and an interactive 8-page **Meet the Team Flip Magazine** (`<dialog>`) featuring `01.png` front cover, *Summer Zilla II* liner notes, team spreads (Teck-Zilla, Yemoja, XYZ, Ash, Keisha), and `06.png` back cover.
 - **Chronological Trilogy Grid & EPK Drawer:** Overview cards with cover artwork that jump directly to any release, paired with a zero-JS `<details>` **EPK & Series Quick Facts** drawer and direct `mailto:` + clipboard booking actions.
 - **Deep-Link & Share Support:** Supports `?tape=` / `#id` deep-links, View Transitions on tab switches, and native OS share (`navigator.share`) with clipboard fallback.
 - **Accessibility & Shortcuts:** Keyboard `ArrowLeft` / `ArrowRight` navigation on project tabs, single-key shortcuts (`1`–`3`, `V`, `R`, `C`, `D`, `?`), `IntersectionObserver` scroll-spy & badge auto-hide, and `prefers-reduced-motion` support.
@@ -64,18 +64,19 @@ the-summer-series-webapp/
 │       ├── cards/                            # Optimized 360×600 persona cards & card-back.jpg
 │       ├── covers/                           # 900×900 & 480×480 covers for both trilogies
 │       ├── portraits/                        # Optimized transparent Teck-Zilla era cutouts
-│       └── team/                             # Optimized 480×480 Summer Zilla II team cards
+│       ├── team/                             # Optimized 720×720 Meet the Team flip magazine pages
 └── src/
     ├── styles/
     │   ├── tokens.css                        # Theme palettes (golden, sunset, night), fonts & CSS reset
     │   └── main.css                          # Layout, components, animations & reduced-motion rules
     ├── data/
-    │   └── catalog.js                        # Single source of truth: releases, cards, team & gems
+    │   └── catalog.js                        # Single source of truth: releases, cards, magazine & gems
     └── js/
         ├── state.js                          # Store for active tape, vibe, portraits, gems & favorites
         ├── audio.js                          # Lazy Web Audio API synthesized vinyl crackle (0 KB)
         ├── cards.js                          # Persona deck draw & Match The Cards memory mini-game
-        ├── render.js                         # View renderers, lightbox, team strip & iframe cache
+        ├── magazine.js                       # 8-page 3D Meet the Team Flip Magazine (<dialog>)
+        ├── render.js                         # View renderers, lightbox, zine card & iframe cache
         └── app.js                            # Delegated events, shortcuts, scroll-spy & cover tilt
 ```
 

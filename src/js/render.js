@@ -481,31 +481,38 @@
 
     ns.renderTeamCredits = function renderTeamCredits(catalog) {
         const container = document.getElementById('team-strip');
-        if (!container) return;
+        const mag = catalog.magazine;
+        if (!container || !mag) return;
 
-        container.innerHTML = (catalog.team || [])
-            .map((member) => `
-                <button
-                    type="button"
-                    class="team-card cassette-shadow"
-                    data-action="open-team-lightbox"
-                    data-member="${member.id}">
-                    <div class="team-card__thumb">
-                        <img
-                            src="${member.src}"
-                            alt="${member.alt}"
-                            width="480"
-                            height="480"
-                            loading="lazy"
-                            decoding="async">
-                    </div>
-                    <div class="team-card__info">
-                        <span class="team-card__name">${member.name}</span>
-                        <span class="team-card__role">${member.role}</span>
-                    </div>
-                </button>
-            `)
-            .join('');
+        container.innerHTML = `
+            <button
+                type="button"
+                class="zine-launch-card cassette-shadow"
+                data-action="open-magazine"
+                aria-label="Open Meet the Team Flip Magazine">
+                <div class="zine-launch-card__cover">
+                    <span class="zine-launch-card__pages" aria-hidden="true"></span>
+                    <img
+                        src="${mag.frontCover}"
+                        alt="${mag.title} Front Cover"
+                        width="720"
+                        height="720"
+                        loading="lazy"
+                        decoding="async">
+                </div>
+                <div class="zine-launch-card__body">
+                    <span class="meta-pill meta-pill--accent">${mag.issue}</span>
+                    <h4 class="zine-launch-card__title">${mag.title}</h4>
+                    <p class="zine-launch-card__desc">
+                        Flip through all ${mag.pages.length} pages—from the front cover and liner notes to Teck-Zilla, Yemoja, XYZ, Ash, Keisha, and the July 31, 2024 release back cover.
+                    </p>
+                    <span class="zine-launch-card__cta">
+                        <span>Open Flip Magazine</span>
+                        <span aria-hidden="true">&#8594;</span>
+                    </span>
+                </div>
+            </button>
+        `;
     };
 
     ns.renderGemsCarousel = function renderGemsCarousel(catalog, state) {
@@ -582,17 +589,6 @@
             meta: project.credits || project.label,
             href: project.bandcampUrl,
             hideLink: false
-        });
-    };
-
-    ns.openTeamLightbox = function openTeamLightbox(member) {
-        if (!member) return;
-        showLightbox({
-            src: member.src,
-            alt: member.alt,
-            title: member.name,
-            meta: `${member.role} • ${member.project}`,
-            hideLink: true
         });
     };
 
